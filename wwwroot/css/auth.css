@@ -1,0 +1,31 @@
+﻿
+body[data-page="login"] {
+    overflow: hidden
+}
+
+    body[data-page="login"] #site-header {
+        display: none
+    }
+
+    body[data-page="login"] .auth-wrap {
+        max-width: none !important;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 14px 12px !important
+    }
+
+@media (max-width:768px) {
+    body[data-page="login"] {
+        overflow: auto
+    }
+
+        body[data-page="login"] .auth-wrap {
+            align-items: flex-start;
+            padding-top: 14px !important;
+            min-height: auto
+        }
+}
+
+.auth-home-link{position:fixed;top:18px;left:18px;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 10px 25px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;z-index:2001;border:1px solid #f0f0f0}.auth-home-link img{width:24px;height:24px;filter:none}.auth-home-link:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(0,0,0,.16)}

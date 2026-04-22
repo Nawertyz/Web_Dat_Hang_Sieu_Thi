@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê - LYN Mart Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* CSS Khung chuẩn */
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial,sans-serif;
+            overflow-x: auto;
+        }
+
+        .top-header {
+            background-color: #e50a14;
+            color: white;
+            padding: 10px 20px;
+        }
+
+            .top-header .logo {
+                font-size: 24px;
+                font-weight: 900;
+                font-style: italic;
+            }
+
+            .top-header .header-icons {
+                font-size: 12px;
+                text-align: center;
+                cursor: pointer;
+                text-decoration: none;
+                color: white;
+                margin-left: 20px;
+            }
+
+                .top-header .header-icons i {
+                    font-size: 20px;
+                    display: block;
+                    margin-bottom: 2px;
+                }
+
+        .sidebar {
+            background-color: #1e2638;
+            min-height: calc(100vh - 65px);
+            color: white;
+            padding: 0;
+            min-width: 230px;
+        }
+
+            .sidebar .user-info {
+                padding: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+                color: white;
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .sidebar .nav-link {
+                color: #a1a8b3;
+                padding: 15px 20px;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                border-radius: 0;
+                text-decoration: none;
+            }
+
+                .sidebar .nav-link i {
+                    margin-right: 15px;
+                    color: #f39c12;
+                    width: 20px;
+                    text-align: center;
+                    font-size: 16px;
+                }
+
+                .sidebar .nav-link:hover {
+                    background-color: rgba(255,255,255,0.1);
+                    color: white;
+                }
+
+                .sidebar .nav-link.active {
+                    background-color: #e50a14;
+                    color: white;
+                    font-weight: bold;
+                }
+
+                    .sidebar .nav-link.active i {
+                        color: white;
+                    }
+
+        .content-wrapper {
+            padding: 15px;
+            width: 100%;
+        }
+
+        .main-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            width: 100%;
+            min-height: calc(100vh - 95px);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        h3.page-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .title-highlight {
+            border-bottom: 3px solid #e50a14;
+            padding-bottom: 13px;
+        }
+
+        /* CSS Riêng Trang Báo Cáo */
+        .filter-tools {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+            .filter-tools input {
+                border: 1px solid #ccc;
+                padding: 6px;
+                border-radius: 4px;
+                outline: none;
+            }
+
+        .btn-blue {
+            background-color: #337ab7;
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 4px;
+        }
+
+        .btn-red {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .stat-box {
+            padding: 15px;
+            border-radius: 5px;
+            color: white;
+            text-align: left;
+            margin-bottom: 15px;
+            height: 85px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+            .stat-box p {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .stat-box h3 {
+                margin: 0;
+                font-weight: bold;
+                font-size: 24px;
+            }
+
+        .bg-blue {
+            background-color: #337ab7;
+        }
+
+        .bg-green {
+            background-color: #5cb85c;
+        }
+
+        .bg-orange {
+            background-color: #f0ad4e;
+        }
+
+        .chart-box {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            height: 100%;
+        }
+
+            .chart-box h6 {
+                font-weight: bold;
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+
+        .table-mini th {
+            font-size: 12px;
+            border-bottom: 2px solid #eee;
+            padding: 8px;
+        }
+
+        .table-mini td {
+            font-size: 12px;
+            border-bottom: 1px solid #eee;
+            padding: 8px;
+        }
+
+        .text-id {
+            color: #337ab7;
+            font-weight: bold;
+        }
+    .admin-shell-responsive{width:100%;overflow-x:auto}@media (max-width: 992px){.top-header{padding:10px 12px!important;flex-wrap:wrap;gap:10px}.top-header .header-icons{margin-left:0!important}.d-flex.flex-nowrap{flex-wrap:wrap!important}.sidebar{min-width:100%!important;min-height:auto!important}.nav.flex-column{display:grid!important;grid-template-columns:1fr 1fr;gap:0}.content-wrapper{padding:10px!important}.main-content{padding:14px!important;min-height:auto!important}.table th,.table td{white-space:nowrap}.page-header{flex-direction:column;align-items:flex-start;gap:10px}.filter-bar,.search-bar,.stats-row,.charts-section,.tab-content{overflow-x:auto}}@media (max-width: 640px){.nav.flex-column{grid-template-columns:1fr}.top-header .logo{font-size:20px!important}}
+@media (max-width: 992px){.content-wrapper{width:100% !important;overflow-x:auto}.main-content{min-width:760px}.table{min-width:760px}}@media (max-width: 640px){.main-content{min-width:680px}.top-header .d-flex.gap-2{display:none!important}}</style>
+</head>
+<body>
+    <div class="top-header d-flex justify-content-between align-items-center">
+        <div class="logo">LYN Mart</div>
+        <div class="d-flex gap-2">
+            <a href="#" class="header-icons"><i class="far fa-user-circle"></i>Admin</a>
+            
+        </div>
+    </div>
+
+    <div class="d-flex flex-nowrap admin-shell-responsive">
+        <div class="sidebar">
+            <div class="user-info">Hello Admin</div>
+            <div class="nav flex-column">
+                <a href="index.html" class="nav-link"><i class="fas fa-box"></i> Quản lý Sản phẩm</a>
+                <a href="orders.html" class="nav-link"><i class="fas fa-file-invoice-dollar"></i> Quản lý Đơn hàng</a>
+                <a href="customers.html" class="nav-link"><i class="fas fa-users"></i> Quản lý Khách hàng</a>
+                <a href="reports.html" class="nav-link active"><i class="fas fa-chart-bar"></i> Báo cáo - Thống kê</a>
+                <a href="employees.html" class="nav-link"><i class="fas fa-user-shield"></i> Quản lý Nhân viên</a>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="main-content">
+                <div class="page-header mb-3">
+                    <h3 class="page-title"><span class="title-highlight">Báo cáo</span> - Thống kê</h3>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="filter-tools">
+                        <span>Từ ngày</span> <input type="date">
+                        <span>Đến ngày</span> <input type="date">
+                        <button class="btn-blue">Tìm kiếm</button>
+                    </div>
+                    <button class="btn-red"><i class="fas fa-file-export"></i> Xuất Excel | PDF</button>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="chart-box">
+                            <h6>Doanh thu theo ngày</h6>
+                            <canvas id="lineChart" height="90"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-box bg-blue"><p>Tổng doanh thu</p><h3>đ5.420.000</h3></div>
+                        <div class="stat-box bg-green"><p>Tổng đơn hàng</p><h3>236</h3></div>
+                        <div class="stat-box bg-orange"><p>Khách hàng mới</p><h3>48</h3></div>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-7">
+                        <div class="chart-box">
+                            <h6>Sản phẩm bán chạy (30 ngày)</h6>
+                            <table class="table table-mini w-100">
+                                <thead><tr><th>Mã SP</th><th>Tên sản phẩm</th><th class="text-center">Số lượng</th><th class="text-end">Doanh thu</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="text-id">#SP01</td><td>Sữa chua Nếp</td><td class="text-center">190</td><td class="text-end">đ671,000</td></tr>
+                                    <tr><td class="text-id">#SP02</td><td>Sữa chua Đào</td><td class="text-center">110</td><td class="text-end">đ671,000</td></tr>
+                                    <tr><td class="text-id">#SP03</td><td>Sữa vỉ Tlag</td><td class="text-center">95</td><td class="text-end">đ671,000</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="chart-box">
+                            <h6>Tỷ lệ đơn theo trạng thái</h6>
+                            <div style="max-height: 150px; display: flex; justify-content: center;">
+                                <canvas id="pieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="/js/api.js"></script>
+    <script src="/js/admin-auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

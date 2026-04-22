@@ -1,0 +1,449 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Đơn hàng - LYN Mart Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+            overflow-x: auto;
+        }
+        .row{margin-left:0;margin-right:0} .table-responsive{overflow-x:auto} .filter-bar,.pagination-area{flex-wrap:wrap;gap:10px} .order-detail{overflow-wrap:anywhere} @media (max-width: 992px){ .sidebar{min-width:100%;min-height:auto} .content-wrapper{padding:10px} .main-content{padding:15px} .page-header{flex-direction:column;align-items:flex-start;gap:10px} .table th,.table td{white-space:nowrap} }
+
+        .top-header {
+            background-color: #e50a14;
+            color: white;
+            padding: 10px 20px;
+        }
+
+            .top-header .logo {
+                font-size: 24px;
+                font-weight: 900;
+                font-style: italic;
+            }
+
+            .top-header .header-icons {
+                font-size: 12px;
+                text-align: center;
+                cursor: pointer;
+                text-decoration: none;
+                color: white;
+                margin-left: 20px;
+            }
+
+                .top-header .header-icons i {
+                    font-size: 20px;
+                    display: block;
+                    margin-bottom: 2px;
+                }
+
+        .sidebar {
+            background-color: #1e2638;
+            min-height: calc(100vh - 65px);
+            color: white;
+            padding: 0;
+            min-width: 230px;
+        }
+
+            .sidebar .user-info {
+                padding: 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                color: white;
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .sidebar .nav-link {
+                color: #a1a8b3;
+                padding: 15px 20px;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                border-radius: 0;
+                text-decoration: none;
+            }
+
+                .sidebar .nav-link i {
+                    margin-right: 15px;
+                    color: #f39c12;
+                    width: 20px;
+                    text-align: center;
+                    font-size: 16px;
+                }
+
+                .sidebar .nav-link:hover {
+                    background-color: rgba(255, 255, 255, 0.1);
+                    color: white;
+                }
+
+                .sidebar .nav-link.active {
+                    background-color: #e50a14;
+                    color: white;
+                    font-weight: bold;
+                }
+
+                    .sidebar .nav-link.active i {
+                        color: white;
+                    }
+
+        .content-wrapper {
+            padding: 15px;
+            width: 100%;
+        }
+
+        .main-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            width: 100%;
+            min-height: calc(100vh - 95px);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        h3.page-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 22px;
+            margin: 0;
+        }
+
+        .title-highlight {
+            border-bottom: 3px solid #e50a14;
+            padding-bottom: 13px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+            .filter-bar input,
+            .filter-bar select {
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                padding: 8px 12px;
+                font-size: 13px;
+                outline: none;
+                color: #555;
+                height: 42px;
+            }
+
+        .search-input {
+            flex-grow: 1;
+            max-width: 420px;
+        }
+
+        .date-input {
+            width: 180px;
+        }
+
+        .btn-search {
+            background-color: #337ab7;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            height: 42px;
+            min-width: 50px;
+        }
+
+        .table {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            margin-bottom: 0;
+        }
+
+            .table th {
+                background-color: #f8f9fa;
+                color: #333;
+                border-bottom: 2px solid #ddd;
+                padding: 12px 10px;
+                font-size: 13px;
+            }
+
+            .table td {
+                vertical-align: middle;
+                padding: 12px 10px;
+                font-size: 13px;
+                border-bottom: 1px solid #eee;
+            }
+
+        .text-id {
+            color: #337ab7;
+            font-weight: bold;
+        }
+
+        .action-links a {
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            margin: 0 3px;
+            color: #e50a14;
+        }
+
+        .badge-status {
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: white;
+            font-weight: normal;
+            display: inline-block;
+        }
+
+        .bg-cho-xu-ly {
+            background-color: #f0ad4e;
+        }
+
+        .bg-da-xac-nhan {
+            background-color: #5bc0de;
+        }
+
+        .bg-dang-giao {
+            background-color: #337ab7;
+        }
+
+        .bg-hoan-thanh {
+            background-color: #5cb85c;
+        }
+
+        .bg-huy {
+            background-color: #d9534f;
+        }
+
+        .pagination-area {
+            font-size: 13px;
+            color: #666;
+            margin-top: 20px;
+            background-color: #fcfcfc;
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+
+        .page-btn {
+            border: 1px solid #ddd;
+            padding: 3px 10px;
+            margin: 0 2px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 3px;
+            background-color: white;
+        }
+
+            .page-btn.active {
+                background-color: #e50a14;
+                color: white;
+                border-color: #e50a14;
+            }
+
+        .detail-box {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: #fafafa;
+        }
+
+            .detail-box h6 {
+                font-weight: bold;
+                margin-bottom: 15px;
+                border-bottom: 1px solid #ddd;
+                padding-bottom: 10px;
+                font-size: 15px;
+            }
+
+        .detail-info {
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .btn-action {
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: white;
+            border: none;
+            margin-right: 5px;
+        }
+
+        .btn-update {
+            background-color: #337ab7;
+        }
+
+        .btn-print {
+            background-color: #5cb85c;
+        }
+
+        .btn-cancel {
+            background-color: #f0ad4e;
+        }
+    .admin-shell-responsive{width:100%;overflow-x:auto}@media (max-width: 992px){.top-header{padding:10px 12px!important;flex-wrap:wrap;gap:10px}.top-header .header-icons{margin-left:0!important}.d-flex.flex-nowrap{flex-wrap:wrap!important}.sidebar{min-width:100%!important;min-height:auto!important}.nav.flex-column{display:grid!important;grid-template-columns:1fr 1fr;gap:0}.content-wrapper{padding:10px!important}.main-content{padding:14px!important;min-height:auto!important}.table th,.table td{white-space:nowrap}.page-header{flex-direction:column;align-items:flex-start;gap:10px}.filter-bar,.search-bar,.stats-row,.charts-section,.tab-content{overflow-x:auto}}@media (max-width: 640px){.nav.flex-column{grid-template-columns:1fr}.top-header .logo{font-size:20px!important}}
+@media (max-width: 992px){.content-wrapper{width:100% !important;overflow-x:auto}.main-content{min-width:760px}.table{min-width:760px}}@media (max-width: 640px){.main-content{min-width:680px}.top-header .d-flex.gap-2{display:none!important}}</style>
+</head>
+<body>
+
+    <div class="top-header d-flex justify-content-between align-items-center">
+        <div class="logo">LYN Mart</div>
+        <div class="d-flex gap-2">
+            <a href="#" class="header-icons"><i class="far fa-user-circle"></i>Admin</a>
+            
+        </div>
+    </div>
+
+    <div class="d-flex flex-nowrap admin-shell-responsive">
+        <div class="sidebar">
+            <div class="user-info">Hello Admin</div>
+            <div class="nav flex-column">
+                <a href="index.html" class="nav-link"><i class="fas fa-box"></i> Quản lý Sản phẩm</a>
+                <a href="orders.html" class="nav-link active"><i class="fas fa-file-invoice-dollar"></i> Quản lý Đơn hàng</a>
+                <a href="customers.html" class="nav-link"><i class="fas fa-users"></i> Quản lý Khách hàng</a>
+                <a href="reports.html" class="nav-link"><i class="fas fa-chart-bar"></i> Báo cáo - Thống kê</a>
+                <a href="employees.html" class="nav-link"><i class="fas fa-user-shield"></i> Quản lý Nhân viên</a>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="main-content">
+
+                <div class="page-header">
+                    <h3 class="page-title"><span class="title-highlight">Quản lý</span> Đơn hàng</h3>
+                </div>
+
+                <div class="filter-bar">
+                    <input type="text" class="search-input" placeholder="Tìm kiếm mã đơn hoặc tên khách hàng...">
+                    <select id="order-status-filter" class="date-input">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="Chờ xác nhận">Chờ xác nhận</option>
+                        <option value="Chờ thanh toán QR">Chờ thanh toán QR</option>
+                        <option value="Đã xác nhận">Đã xác nhận</option>
+                        <option value="Đang chuẩn bị">Đang chuẩn bị</option>
+                        <option value="Đang giao">Đang giao</option>
+                        <option value="Đã giao">Đã giao</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    </select>
+                    <input type="date" class="date-input">
+                    <input type="date" class="date-input">
+                    <button class="btn-search"><i class="fas fa-search"></i></button>
+                </div>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn hàng</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-order-list">
+                        <tr>
+                            <td class="text-id">#ORDER1384</td>
+                            <td>Khánh Nga</td>
+                            <td>29/05/2023</td>
+                            <td>đ390,000</td>
+                            <td><span class="badge-status bg-cho-xu-ly">Chờ xác nhận</span></td>
+                            <td class="action-links"><a href="#">Xem</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-id">#ORDER1385</td>
+                            <td>Khánh An</td>
+                            <td>22/05/2023</td>
+                            <td>đ260,000</td>
+                            <td><span class="badge-status bg-da-xac-nhan">Đã xác nhận</span></td>
+                            <td class="action-links"><a href="#">Xem</a></td>
+                        </tr>
+                        <tr>
+                            <td class="text-id">#ORDER1386</td>
+                            <td>Dương Thắng</td>
+                            <td>30/05/2023</td>
+                            <td>đ260,000</td>
+                            <td><span class="badge-status bg-dang-giao">Đang giao</span></td>
+                            <td class="action-links"><a href="#">Xem</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="d-flex justify-content-between align-items-center pagination-area">
+                    <span>5 đơn hàng | Trang 1/1</span>
+                    <div>
+                        <a href="#" class="page-btn"><i class="fas fa-chevron-left"></i></a>
+                        <a href="#" class="page-btn active">1</a>
+                        <a href="#" class="page-btn"><i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="detail-box">
+                    <h6>Chi tiết đơn hàng #ORDER1384</h6>
+                    <div class="row">
+                        <div class="col-md-5 detail-info">
+                            <strong>Khách hàng:</strong> Khánh Nga<br>
+                            <strong>SĐT:</strong> 0912345678<br>
+                            <strong>Địa chỉ:</strong> 123 Lê Lợi, Q1, TP.HCM<br>
+                            <strong>Thanh toán:</strong> COD
+                        </div>
+                        <div class="col-md-7">
+                            <table class="table table-sm text-center" style="font-size: 13px;">
+                                <thead>
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th>Đơn giá</th>
+                                        <th>SL</th>
+                                        <th>Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sữa chua Đào</td>
+                                        <td>đ70,000</td>
+                                        <td>2</td>
+                                        <td>đ140,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sữa chua Nếp</td>
+                                        <td>đ22,000</td>
+                                        <td>2</td>
+                                        <td>đ44,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3" class="text-end fw-bold">Tổng tiền:</td>
+                                        <td class="fw-bold">đ184,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="text-end mt-3">
+                                <button class="btn-action btn-update">Cập nhật</button>
+                                <button class="btn-action btn-print"><i class="fas fa-print"></i> In hóa đơn</button>
+                                <button class="btn-action btn-cancel">Hủy đơn</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin-auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

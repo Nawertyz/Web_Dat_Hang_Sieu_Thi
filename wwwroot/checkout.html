@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LYNMart - Thanh toán</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/checkout.css" />
+</head>
+<body data-page="checkout">
+  <div id="site-header">
+  <header class="hd">
+    <div class="hd-inner">
+      <a class="logo-text" href="/index.html">LYN Mart</a>
+      <div class="sf">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="6"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="q" type="text" placeholder="Tìm kiếm sản phẩm, thương hiệu..." />
+      </div>
+      <div class="hd-right">
+        <a class="hd-ico link-login guest-only" href="/login.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-circle.svg" alt="Đăng nhập"><span>Đăng nhập</span></a>
+        <a class="hd-ico link-register guest-only" href="/register.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-plus.svg" alt="Đăng ký"><span>Đăng ký</span></a>
+        <div class="user-menu-wrap user-only hidden">
+          <button class="user-menu-btn" type="button">
+            <span class="user-menu-icon"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-check.svg" alt="Tài khoản"></span>
+            <span class="user-menu-text">Xin chào, Khách hàng</span>
+          </button>
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="/profile.html">Thay đổi thông tin</a>
+            <a href="/tracking.html">Theo dõi đơn hàng</a>
+            <button type="button" class="logout-trigger">Đăng xuất</button>
+          </div>
+        </div>
+        <a class="hd-ico cart-link" href="/cart.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cart3.svg" alt="Giỏ hàng"><span class="badge" id="cart-cnt">0</span><span>Giỏ hàng</span></a>
+      </div>
+    </div>
+  </header>
+  <nav class="nb">
+    <div class="nb-inner">
+      <div class="mega-wrap" id="mega-wrap">
+        <button class="nb-dm" type="button" id="dm-btn">
+          <svg viewBox="0 0 24 24" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Danh mục sản phẩm
+        </button>
+        <div class="mega" id="mega"><div class="ml" id="mega-left"></div><div class="mr" id="mega-right"></div></div>
+      </div>
+      <a class="nb-link active" href="/index.html">Trang chủ</a>
+    </div>
+  </nav>
+</div>
+  <main class="page-wrap">
+    <div id="checkout-content">
+      <div class="breadcrumb-simple"><a href="/index.html">Trang chủ</a><span>›</span><a href="/cart.html">Giỏ hàng</a><span>›</span><strong>Thanh toán</strong></div>
+      <div class="checkout-grid">
+        <div class="checkout-main">
+          <div class="cart-box"><div class="cart-head"><div class="cart-title">Thông tin nhận hàng</div></div><div class="checkout-form-grid">
+            <div class="form-group"><label>Họ và tên *</label><input id="co-name" class="checkout-inp" placeholder="Nhập họ tên"><div class="form-error" id="co-name-error"></div></div>
+            <div class="form-group"><label>Số điện thoại *</label><input id="co-phone" class="checkout-inp" placeholder="Nhập số điện thoại"><div class="form-error" id="co-phone-error"></div></div>
+            <div class="form-group"><label>Tỉnh / Thành phố *</label><input id="co-city" class="checkout-inp" value="Hà Nội" placeholder="Tỉnh / thành phố"><div class="form-error" id="co-city-error"></div></div>
+            <div class="form-group"><label>Quận / Huyện *</label><input id="co-district" class="checkout-inp" value="Hoàn Kiếm" placeholder="Quận / huyện"><div class="form-error" id="co-district-error"></div></div>
+            <div class="form-group"><label>Phường / Xã *</label><input id="co-ward" class="checkout-inp" value="Hàng Trống" placeholder="Phường / xã"><div class="form-error" id="co-ward-error"></div></div>
+            <div class="form-group form-span-2"><label>Địa chỉ cụ thể *</label><input id="co-address" class="checkout-inp" placeholder="Số nhà, tên đường..."><div class="form-error" id="co-address-error"></div></div>
+          </div></div>
+          <div class="cart-box"><div class="cart-head"><div class="cart-title">Thời gian giao hàng</div></div><div class="time-list"><label class="time-choice"><input type="radio" name="delivery-time" value="Hôm nay 15:00 - 18:00" checked><span>Hôm nay 15:00 - 18:00</span></label><label class="time-choice"><input type="radio" name="delivery-time" value="Hôm nay 18:00 - 21:00"><span>Hôm nay 18:00 - 21:00</span></label><label class="time-choice"><input type="radio" name="delivery-time" value="Ngày mai 08:00 - 12:00"><span>Ngày mai 08:00 - 12:00</span></label></div></div>
+          <div class="cart-box"><div class="cart-head"><div class="cart-title">Phương thức thanh toán</div></div><div class="pay-list"><label class="pay-choice"><input type="radio" name="payment-method" value="Thanh toán khi nhận hàng" checked><span>Thanh toán khi nhận hàng (COD)</span></label><label class="pay-choice"><input type="radio" name="payment-method" value="QR"><span>Thanh toán QR ngân hàng</span></label></div></div>
+          <div class="cart-box"><div class="cart-head"><div class="cart-title">Ghi chú đơn hàng</div></div><textarea id="co-note" class="checkout-note" placeholder="Ghi chú cho shipper (không bắt buộc)"></textarea></div>
+        </div>
+        <aside class="checkout-side-panel">
+          <div class="checkout-promo-card"><div class="promo-top"><div class="promo-left"><span>Khuyến mãi</span></div><button class="promo-toggle-btn" id="checkout-promo-toggle-btn" type="button">Chọn hoặc nhập khuyến mãi</button></div><div class="promo-panel" id="checkout-promo-panel"><div class="promo-form" id="checkout-promo-form"><input class="promo-input" id="checkout-promo-code" type="text" placeholder="Nhập mã như ở giỏ hàng..."><button class="promo-apply-btn" id="checkout-promo-apply-btn" type="button">Áp dụng</button></div><div class="promo-list promo-list-scroll" id="checkout-promo-list"></div></div><div class="promo-note" id="checkout-promo-note">Đang kiểm tra mã khuyến mãi phù hợp...</div></div>
+          <div class="checkout-summary-card">
+            <div class="cart-title checkout-summary-title">Đơn hàng của bạn</div>
+            <div class="checkout-order-list" id="checkout-order-list"></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row"><span>Tạm tính giỏ hàng:</span><strong id="checkout-summary-original">0 đ</strong></div>
+            <div class="summary-row"><span>Tạm tính sản phẩm KM:</span><strong>0 đ</strong></div>
+            <div class="summary-row"><span>Tiết kiệm được:</span><strong class="negative" id="checkout-summary-saved">-0 đ</strong></div>
+            <div class="summary-row summary-shipping-row"><span>Phí vận chuyển <button type="button" class="ship-info-btn" id="checkout-shipping-info-btn">?</button></span><strong id="checkout-summary-shipping">0 đ</strong></div>
+            <div class="shipping-popup" id="shipping-popup"><button type="button" class="shipping-close" id="checkout-shipping-close-btn">×</button><h4>Cách tính chi phí vận chuyển:</h4><p>1. Miễn phí vận chuyển với đơn từ 300.000đ.</p><p>2. Đơn dưới 300.000đ áp dụng phí giao hàng 15.000đ.</p></div>
+            <div class="summary-row"><span>Khuyến mại:</span><strong id="checkout-summary-promo">0 đ</strong></div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row"><span>Thành tiền:</span><strong id="checkout-summary-total">0 đ</strong></div>
+            <div class="summary-vat">(Giá đã bao gồm VAT)</div>
+            <button class="summary-btn summary-btn-large" id="checkout-submit-btn" type="button">ĐẶT HÀNG</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div id="checkout-success" class="checkout-success-page compact-success hidden"><div class="checkout-success-card compact-success-card"><div class="checkout-success-icon">✓</div><h1>Đặt hàng thành công!</h1><p>Cảm ơn bạn đã mua sắm tại LYN Mart.<br>Đơn hàng của bạn đang được xử lý.</p><div class="checkout-success-info compact-success-info"><div class="checkout-success-row"><span>Mã đơn hàng:</span><strong class="is-red" id="success-order-id"></strong></div><div class="checkout-success-row"><span>Tổng tiền:</span><strong id="success-total"></strong></div><div class="checkout-success-row"><span>Thời gian giao:</span><strong id="success-delivery"></strong></div><div class="checkout-success-row"><span>Thanh toán:</span><strong id="success-payment"></strong></div><div class="checkout-success-row"><span>Địa chỉ:</span><strong id="success-address"></strong></div></div><div class="qr-payment-box hidden" id="qr-payment-box"><div class="qr-payment-title">Thanh toán bằng QR ngân hàng</div><div class="qr-payment-countdown">Mã QR còn hiệu lực: <strong id="qr-countdown">10:00</strong></div><div class="qr-payment-grid"><img id="qr-image" alt="QR thanh toán"><div class="qr-payment-info"><div><span>Ngân hàng:</span><strong id="qr-bank-name"></strong></div><div><span>Số tài khoản:</span><strong id="qr-bank-account"></strong></div><div><span>Chủ tài khoản:</span><strong id="qr-account-name"></strong></div><div><span>Số tiền:</span><strong id="qr-amount"></strong></div><div><span>Nội dung CK:</span><strong id="qr-transfer-content"></strong></div><div><span>Hết hạn lúc:</span><strong id="qr-expires-at"></strong></div></div></div><div class="qr-payment-note">Quét QR để chuyển khoản đúng số tiền và nội dung. Sau khi khách chuyển khoản, admin sẽ xác nhận thủ công để cập nhật trạng thái đơn hàng.</div><div class="qr-payment-actions"><button class="qr-payment-btn hidden" id="qr-confirm-btn" type="button">Tôi đã chuyển khoản</button></div></div><div class="checkout-success-actions single-action"><a class="checkout-success-btn solid" id="success-track-link" href="/tracking.html">Theo dõi đơn hàng</a></div></div></div>
+    <div id="checkout-empty" class="empty-state checkout-empty hidden">Không có sản phẩm để thanh toán.<br><br><a class="btn-outline" href="/cart.html" style="display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 20px">Quay lại giỏ hàng</a></div>
+  </main>
+  <template id="checkout-order-item-template"><div class="checkout-order-item"><img src="" alt=""><div><div class="checkout-order-name"></div><div class="checkout-order-meta"></div></div><strong class="checkout-order-total"></strong></div></template>
+  <script src="/js/data.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

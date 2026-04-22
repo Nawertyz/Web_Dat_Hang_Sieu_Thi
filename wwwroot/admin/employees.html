@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhân viên - LYN Mart Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Khung chuẩn */
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial,sans-serif;
+            overflow-x: auto;
+        }
+
+        .top-header {
+            background-color: #e50a14;
+            color: white;
+            padding: 10px 20px;
+        }
+
+            .top-header .logo {
+                font-size: 24px;
+                font-weight: 900;
+                font-style: italic;
+            }
+
+            .top-header .header-icons {
+                font-size: 12px;
+                text-align: center;
+                cursor: pointer;
+                text-decoration: none;
+                color: white;
+                margin-left: 20px;
+            }
+
+                .top-header .header-icons i {
+                    font-size: 20px;
+                    display: block;
+                    margin-bottom: 2px;
+                }
+
+        .sidebar {
+            background-color: #1e2638;
+            min-height: calc(100vh - 65px);
+            color: white;
+            padding: 0;
+            min-width: 230px;
+        }
+
+            .sidebar .user-info {
+                padding: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+                color: white;
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .sidebar .nav-link {
+                color: #a1a8b3;
+                padding: 15px 20px;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                border-radius: 0;
+                text-decoration: none;
+            }
+
+                .sidebar .nav-link i {
+                    margin-right: 15px;
+                    color: #f39c12;
+                    width: 20px;
+                    text-align: center;
+                    font-size: 16px;
+                }
+
+                .sidebar .nav-link:hover {
+                    background-color: rgba(255,255,255,0.1);
+                    color: white;
+                }
+
+                .sidebar .nav-link.active {
+                    background-color: #e50a14;
+                    color: white;
+                    font-weight: bold;
+                }
+
+                    .sidebar .nav-link.active i {
+                        color: white;
+                    }
+
+        .content-wrapper {
+            padding: 15px;
+            width: 100%;
+        }
+
+        .main-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            width: 100%;
+            min-height: calc(100vh - 95px);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        h3.page-title {
+            font-weight: bold;
+            color: #333;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .title-highlight {
+            border-bottom: 3px solid #e50a14;
+            padding-bottom: 13px;
+        }
+
+        .btn-add {
+            background-color: #e50a14;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .table {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+            .table th {
+                background-color: #f8f9fa;
+                color: #333;
+                border-bottom: 2px solid #ddd;
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .table td {
+                vertical-align: middle;
+                padding: 10px;
+                font-size: 13px;
+                border-bottom: 1px solid #eee;
+            }
+
+        .text-id {
+            color: #337ab7;
+            font-weight: bold;
+        }
+
+        .action-links a {
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            margin: 0 3px;
+            color: #e50a14;
+        }
+
+        .pagination-area {
+            font-size: 13px;
+            color: #666;
+            background-color: #fcfcfc;
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+
+        .page-btn {
+            border: 1px solid #ddd;
+            padding: 3px 10px;
+            margin: 0 2px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 3px;
+            background-color: white;
+        }
+
+            .page-btn.active {
+                background-color: #e50a14;
+                color: white;
+                border-color: #e50a14;
+            }
+
+        /* CSS Riêng Trang Nhân Viên */
+        .bottom-section h6 {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .permission-table th {
+            text-align: center;
+        }
+
+        .permission-table td {
+            text-align: center;
+        }
+
+            .permission-table td:first-child {
+                text-align: left;
+            }
+
+        .password-form {
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+            .form-row label {
+                width: 140px;
+                font-size: 13px;
+                color: #555;
+            }
+
+            .form-row input {
+                flex-grow: 1;
+                padding: 8px 12px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                font-size: 13px;
+                outline: none;
+            }
+
+        .btn-update {
+            background-color: #337ab7;
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    .admin-shell-responsive{width:100%;overflow-x:auto}@media (max-width: 992px){.top-header{padding:10px 12px!important;flex-wrap:wrap;gap:10px}.top-header .header-icons{margin-left:0!important}.d-flex.flex-nowrap{flex-wrap:wrap!important}.sidebar{min-width:100%!important;min-height:auto!important}.nav.flex-column{display:grid!important;grid-template-columns:1fr 1fr;gap:0}.content-wrapper{padding:10px!important}.main-content{padding:14px!important;min-height:auto!important}.table th,.table td{white-space:nowrap}.page-header{flex-direction:column;align-items:flex-start;gap:10px}.filter-bar,.search-bar,.stats-row,.charts-section,.tab-content{overflow-x:auto}}@media (max-width: 640px){.nav.flex-column{grid-template-columns:1fr}.top-header .logo{font-size:20px!important}}
+@media (max-width: 992px){.content-wrapper{width:100% !important;overflow-x:auto}.main-content{min-width:760px}.table{min-width:760px}}@media (max-width: 640px){.main-content{min-width:680px}.top-header .d-flex.gap-2{display:none!important}}</style>
+</head>
+<body>
+    <div class="top-header d-flex justify-content-between align-items-center">
+        <div class="logo">LYN Mart</div>
+        <div class="d-flex gap-2">
+            <a href="#" class="header-icons"><i class="far fa-user-circle"></i>Admin</a>
+            
+        </div>
+    </div>
+
+    <div class="d-flex flex-nowrap admin-shell-responsive">
+        <div class="sidebar">
+            <div class="user-info">Hello Admin</div>
+            <div class="nav flex-column">
+                <a href="index.html" class="nav-link"><i class="fas fa-box"></i> Quản lý Sản phẩm</a>
+                <a href="orders.html" class="nav-link"><i class="fas fa-file-invoice-dollar"></i> Quản lý Đơn hàng</a>
+                <a href="customers.html" class="nav-link"><i class="fas fa-users"></i> Quản lý Khách hàng</a>
+                <a href="reports.html" class="nav-link"><i class="fas fa-chart-bar"></i> Báo cáo - Thống kê</a>
+                <a href="employees.html" class="nav-link active"><i class="fas fa-user-shield"></i> Quản lý Nhân viên</a>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="main-content">
+                <div class="page-header">
+                    <h3 class="page-title"><span class="title-highlight">Quản lý</span> Nhân viên / Admin</h3>
+                    <button class="btn-add"><i class="fas fa-plus"></i> Thêm tài khoản</button>
+                </div>
+
+                <table class="table text-center">
+                    <thead><tr><th class="text-start">Mã NV</th><th class="text-start">Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                    <tbody>
+                        <tr><td class="text-start text-id">NV01</td><td class="text-start">Thương hàn</td><td>uner@mai.com</td><td>Admin</td><td>Hoạt động</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
+                        <tr><td class="text-start text-id">NV02</td><td class="text-start">Ngọc Lê</td><td>ngac@gmail.com</td><td>Nhân viên</td><td>Hoạt động</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
+                        <tr><td class="text-start text-id">NV03</td><td class="text-start">Phương Ta</td><td>peseng@mai.com</td><td>Nhân viên</td><td>Hoạt động</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
+                        <tr><td class="text-start text-id">NV04</td><td class="text-start">Lê Cận</td><td>kahian@gmail.com</td><td>Nhân viên</td><td>Bị khóa</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
+                    </tbody>
+                </table>
+                <div class="d-flex justify-content-between align-items-center pagination-area mb-4">
+                    <span>4 tài khoản | Trang <span class="text-danger fw-bold">1/1</span></span>
+                    <div><a href="#" class="page-btn"><i class="fas fa-chevron-left"></i></a><a href="#" class="page-btn active">1</a><a href="#" class="page-btn"><i class="fas fa-chevron-right"></i></a></div>
+                </div>
+
+                <div class="row bottom-section">
+                    <div class="col-md-6">
+                        <h6>Phân quyền</h6>
+                        <table class="table table-sm permission-table">
+                            <thead><tr><th>Chức năng</th><th>Admin</th><th>Nhân viên</th></tr></thead>
+                            <tbody>
+                                <tr><td>Quản lý sản phẩm</td><td><input type="checkbox" checked disabled></td><td><input type="checkbox" checked></td></tr>
+                                <tr><td>Quản lý đơn hàng</td><td><input type="checkbox" checked disabled></td><td><input type="checkbox" checked></td></tr>
+                                <tr><td>Quản lý khách hàng</td><td><input type="checkbox" checked disabled></td><td><input type="checkbox" checked></td></tr>
+                                <tr><td>Báo cáo - Thống kê</td><td><input type="checkbox" checked disabled></td><td><input type="checkbox" checked></td></tr>
+                                <tr><td>Quản lý nhân viên</td><td><input type="checkbox" checked disabled></td><td><input type="checkbox"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Đổi mật khẩu</h6>
+                        <div class="password-form">
+                            <div class="form-row"><label>Mật khẩu cũ</label><input type="password" placeholder="Nhập mật khẩu cũ"></div>
+                            <div class="form-row"><label>Mật khẩu mới</label><input type="password" placeholder="Nhập mật khẩu mới"></div>
+                            <div class="form-row"><label>Xác nhận mật khẩu</label><input type="password" placeholder="Nhập lại mật khẩu mới"></div>
+                            <div class="text-center"><button class="btn-update">Cập nhật</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/admin-auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

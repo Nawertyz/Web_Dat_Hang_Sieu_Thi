@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LYNMart - Giỏ hàng</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/cart.css" />
+</head>
+<body data-page="cart">
+  <div id="site-header">
+  <header class="hd">
+    <div class="hd-inner">
+      <a class="logo-text" href="/index.html">LYN Mart</a>
+      <div class="sf">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="6"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="q" type="text" placeholder="Tìm kiếm sản phẩm, thương hiệu..." />
+      </div>
+      <div class="hd-right">
+        <a class="hd-ico link-login guest-only" href="/login.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-circle.svg" alt="Đăng nhập"><span>Đăng nhập</span></a>
+        <a class="hd-ico link-register guest-only" href="/register.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-plus.svg" alt="Đăng ký"><span>Đăng ký</span></a>
+        <div class="user-menu-wrap user-only hidden">
+          <button class="user-menu-btn" type="button">
+            <span class="user-menu-icon"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-check.svg" alt="Tài khoản"></span>
+            <span class="user-menu-text">Xin chào, Khách hàng</span>
+          </button>
+          <div class="user-dropdown" id="user-dropdown">
+            <a href="/profile.html">Thay đổi thông tin</a>
+            <a href="/tracking.html">Theo dõi đơn hàng</a>
+            <button type="button" class="logout-trigger">Đăng xuất</button>
+          </div>
+        </div>
+        <a class="hd-ico cart-link" href="/cart.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cart3.svg" alt="Giỏ hàng"><span class="badge" id="cart-cnt">0</span><span>Giỏ hàng</span></a>
+      </div>
+    </div>
+  </header>
+  <nav class="nb">
+    <div class="nb-inner">
+      <div class="mega-wrap" id="mega-wrap">
+        <button class="nb-dm" type="button" id="dm-btn">
+          <svg viewBox="0 0 24 24" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Danh mục sản phẩm
+        </button>
+        <div class="mega" id="mega"><div class="ml" id="mega-left"></div><div class="mr" id="mega-right"></div></div>
+      </div>
+      <a class="nb-link active" href="/index.html">Trang chủ</a>
+    </div>
+  </nav>
+</div>
+  <main class="page-wrap">
+    <div class="cart-page" id="cart-page">
+      <div id="cart-empty" class="cart-box empty-state hidden">Chưa có sản phẩm nào trong giỏ hàng.<br><br><a class="btn-outline" href="/index.html" style="display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 20px">Tiếp tục mua sắm</a></div>
+      <div id="cart-box-full" class="cart-grid hidden">
+        <div class="cart-box">
+          <div class="cart-head"><div class="cart-title" id="cart-count-title">Giỏ hàng</div><div class="cart-head-actions"><button class="remove-all-btn" id="clear-cart-btn" type="button">Xóa tất cả</button></div></div>
+          <div class="cart-select-row"><label class="cart-check-wrap select-all-wrap"><input id="select-all-checkbox" type="checkbox"><span class="fake-check"></span><span id="select-all-text">Chọn tất cả</span></label></div>
+          <div id="cart-items-list"></div>
+        </div>
+        <aside class="summary-panel">
+          <div class="promo-card">
+            <div class="promo-top"><div class="promo-left"><span>Khuyến mãi</span></div><button class="promo-toggle-btn" id="promo-toggle-btn" type="button">Chọn hoặc nhập khuyến mãi</button></div>
+            <div class="promo-panel" id="promo-panel"><div class="promo-form" id="promo-form"><input class="promo-input" id="promo-code" type="text" placeholder="Nhập mã từ hệ thống..."><button class="promo-apply-btn" id="promo-apply-btn" type="button">Áp dụng</button></div>
+            <div class="promo-list promo-list-scroll" id="promo-list"></div></div>
+            <div class="promo-note" id="promo-note">Đang kiểm tra mã khuyến mãi phù hợp...</div>
+          </div>
+          <div class="summary-box payment-box">
+            <div class="summary-row"><span>Tạm tính giỏ hàng:</span><strong id="summary-original">0 đ</strong></div>
+            <div class="summary-row"><span>Tạm tính sản phẩm KM:</span><strong>0 đ</strong></div>
+            <div class="summary-row"><span>Tiết kiệm được:</span><strong class="negative" id="summary-saved">-0 đ</strong></div>
+            <div class="summary-row summary-shipping-row"><span>Phí vận chuyển <button type="button" class="ship-info-btn" id="shipping-info-btn">?</button></span><strong id="summary-shipping">0 đ</strong></div>
+            <div class="shipping-popup" id="shipping-popup"><button type="button" class="shipping-close" id="shipping-close-btn">×</button><h4>Cách tính chi phí vận chuyển:</h4><p>1. Miễn phí vận chuyển với đơn từ 300.000đ.</p><p>2. Đơn dưới 300.000đ áp dụng phí giao hàng 15.000đ.</p></div>
+            <div class="summary-row"><span>Khuyến mại:</span><strong id="summary-promo">0 đ</strong></div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row"><span>Thành tiền:</span><strong id="summary-total">0 đ</strong></div>
+            <div class="summary-vat">(Giá đã bao gồm VAT)</div>
+            <div class="summary-free hidden" id="summary-free">Miễn phí giao hàng</div>
+            <button class="summary-btn summary-btn-large" id="checkout-btn" type="button">ĐẶT HÀNG</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <template id="cart-item-template">
+    <div class="cart-item">
+      <label class="cart-check-wrap cart-item-check"><input class="cart-item-check-input" type="checkbox"><span class="fake-check"></span></label>
+      <div class="cart-thumb"><img src="" alt=""></div>
+      <div><div class="cart-name"></div><div class="cart-meta"></div><div class="cart-price"></div><span class="remove-link">Xóa</span></div>
+      <div class="cart-qty-box"><button class="qty-minus" type="button">-</button><input class="cart-qty-input" type="text" value="1" inputmode="numeric"><button class="qty-plus" type="button">+</button></div>
+    </div>
+  </template>
+  <script src="/js/data.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>

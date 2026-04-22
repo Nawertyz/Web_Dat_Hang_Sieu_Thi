@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LYNMart - Chi tiết sản phẩm</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/detail.css" />
+</head>
+<body data-page="detail">
+  <div id="site-header">
+  <header class="hd">
+    <div class="hd-inner">
+      <a class="logo-text" href="/index.html">LYN Mart</a>
+      <div class="sf">
+        <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="6"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="q" type="text" placeholder="Tìm kiếm sản phẩm, thương hiệu..." />
+      </div>
+      <div class="hd-right">
+        <a class="hd-ico link-login guest-only" href="/login.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-circle.svg" alt="Đăng nhập"><span>Đăng nhập</span></a>
+        <a class="hd-ico link-register guest-only" href="/register.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-plus.svg" alt="Đăng ký"><span>Đăng ký</span></a>
+        <div class="user-menu-wrap user-only hidden">
+          <button class="user-menu-btn" type="button"><span class="user-menu-icon"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-check.svg" alt="Tài khoản"></span><span class="user-menu-text">Xin chào, Khách hàng</span></button>
+          <div class="user-dropdown" id="user-dropdown"><a href="/profile.html">Thay đổi thông tin</a><a href="/tracking.html">Theo dõi đơn hàng</a><button type="button" class="logout-trigger">Đăng xuất</button></div>
+        </div>
+        <a class="hd-ico cart-link" href="/cart.html"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cart3.svg" alt="Giỏ hàng"><span class="badge" id="cart-cnt">0</span><span>Giỏ hàng</span></a>
+      </div>
+    </div>
+  </header>
+  <nav class="nb"><div class="nb-inner"><div class="mega-wrap" id="mega-wrap"><button class="nb-dm" type="button" id="dm-btn"><svg viewBox="0 0 24 24" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>Danh mục sản phẩm</button><div class="mega" id="mega"><div class="ml" id="mega-left"></div><div class="mr" id="mega-right"></div></div></div><a class="nb-link active" href="/index.html">Trang chủ</a></div></nav></div>
+  <main class="detail-wrap">
+    <div class="detail-breadcrumb"><a href="/index.html">Trang chủ</a> / <span id="detail-breadcrumb-current"></span></div>
+    <div class="detail-grid-v2">
+      <div class="img-panel">
+        <img id="detail-image" class="main-img" src="" alt="">
+        <div class="thumb-row" id="detail-thumbs"></div>
+      </div>
+      <div class="info-panel">
+        <div class="prod-brand" id="detail-brand"></div>
+        <h1 class="prod-name" id="detail-title"></h1>
+        <div class="price-box"><div class="price-now" id="detail-price"></div><div class="price-old-row"><span class="price-old" id="detail-old-price"></span></div></div>
+        <div class="qty-row"><span class="qty-label">Số lượng:</span><div class="cart-qty-box detail-qty-box"><button id="detail-qty-minus" class="qty-btn" type="button">−</button><input id="qty-input" class="cart-qty-input qty-val-input" type="text" value="1" inputmode="numeric"><button id="detail-qty-plus" class="qty-btn" type="button">+</button></div><span class="stock" id="detail-stock"></span></div>
+        <div class="btn-row"><button class="btn-cart" id="detail-add-btn" type="button">Thêm vào giỏ</button><button class="btn-buy" id="detail-buy-btn" type="button">Mua ngay</button></div>
+        <div class="ship-box"><div class="ship-row">Giao hàng nhanh và hỗ trợ đổi trả.</div><div class="ship-row">Hàng chính hãng, kiểm tra kỹ trước khi giao.</div></div>
+      </div>
+      <div class="right-panel">
+        <div class="info-card info-card-desc"><h4>Mô tả sản phẩm</h4><div id="detail-desc-text" class="detail-desc-block"></div></div>
+      </div>
+    </div>
+    <section class="related-wrap"><div class="related-hd"><h3>Sản phẩm liên quan</h3></div><div class="related-grid" id="related-products"></div></section>
+  </main>
+  <script src="/js/data.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/shared.js"></script>
+  <script src="/js/header.js"></script>
+  <script src="/js/detail.js"></script>
+</body>
+</html>
