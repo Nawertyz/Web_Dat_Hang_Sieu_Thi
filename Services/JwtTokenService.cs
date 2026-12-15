@@ -2,7 +2,6 @@ using APIBTL.Models;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using System.Text;
 
 namespace APIBTL.Services
 {
@@ -10,14 +9,16 @@ namespace APIBTL.Services
     {
         private readonly IConfiguration _configuration;
 
-        public JwtTokenService(IConfiguration configuration)
+        private readonly SymmetricSecurityKey _signingKey;
+
+        public JwtTokenService(IConfiguration configuration, SymmetricSecurityKey signingKey)
         {
             _configuration = configuration;
+            _signingKey = signingKey;
         }
 
         public string GenerateToken(string username, string role, int? maKh = null, int? maNv = null)
         {
-            var key = _configuration["Jwt:Key"] ?? "LYNMART_SUPER_SECRET_KEY_2026_ADMIN_USER_AUTH_123456";
             var issuer = _configuration["Jwt:Issuer"] ?? "LYNMart";
             var audience = _configuration["Jwt:Audience"] ?? "LYNMartUsers";
 
@@ -30,8 +31,7 @@ namespace APIBTL.Services
             if (maKh.HasValue) claims.Add(new Claim("MaKH", maKh.Value.ToString()));
             if (maNv.HasValue) claims.Add(new Claim("MaNV", maNv.Value.ToString()));
 
-            var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
-            var creds = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
+            var creds = new SigningCredentials(_signingKey, SecurityAlgorithms.HmacSha256);
 
             var token = new JwtSecurityToken(
                 issuer: issuer,

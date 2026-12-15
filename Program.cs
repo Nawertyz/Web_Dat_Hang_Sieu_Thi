@@ -26,7 +26,12 @@ builder.Services.AddCors(options =>
                         .AllowAnyHeader());
 });
 
-var jwtKey = builder.Configuration["Jwt:Key"] ?? "LYNMART_SUPER_SECRET_KEY_2026_ADMIN_USER_AUTH_123456";
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32)
+    throw new InvalidOperationException("Configure Jwt__Key with at least 32 bytes.");
+
+var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
+builder.Services.AddSingleton(signingKey);
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "LYNMart";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "LYNMartUsers";
 
@@ -41,7 +46,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateIssuerSigningKey = true,
             ValidIssuer = jwtIssuer,
             ValidAudience = jwtAudience,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+            IssuerSigningKey = signingKey,
             ClockSkew = TimeSpan.Zero
         };
     });

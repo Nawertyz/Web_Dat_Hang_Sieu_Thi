@@ -274,10 +274,11 @@ ELSE
             var normalized = NormalizePhone(request.Phone);
 
             var adminAccount = await _context.TaiKhoans.FirstOrDefaultAsync(x => x.Username == "admin" || x.Role == "Admin");
-            var adminPassword = adminAccount?.Password ?? "123456";
-            if (string.Equals(username, "admin", StringComparison.OrdinalIgnoreCase) && request.Password == adminPassword)
+            if (string.Equals(username, "admin", StringComparison.OrdinalIgnoreCase) &&
+                adminAccount != null && !string.IsNullOrWhiteSpace(adminAccount.Password) &&
+                request.Password == adminAccount.Password)
             {
-                if (adminAccount != null && adminAccount.MaNV.HasValue)
+                if (adminAccount.MaNV.HasValue)
                 {
                     var adminStatus = await QueryTableAsync("SELECT IsLocked FROM AdminEmployeePermission WHERE MaNV = @id", ("@id", adminAccount.MaNV.Value));
                     if (TableHasRow(adminStatus) && GetBool(adminStatus.Rows[0], "IsLocked"))
@@ -857,8 +858,8 @@ ELSE
     [FromBody] SepayWebhookRequest request,
     [FromHeader(Name = "Authorization")] string? authorization)
         {
-            // check API KEY
-            if (string.IsNullOrWhiteSpace(authorization) ||
+            if (string.IsNullOrWhiteSpace(_emailSettings.WebhookSecret) ||
+                string.IsNullOrWhiteSpace(authorization) ||
                 authorization != $"Apikey {_emailSettings.WebhookSecret}")
             {
                 return Unauthorized(new { message = "Sai API Key" });
@@ -909,7 +910,8 @@ ELSE
         public async Task<IActionResult> ConfirmBankTransfer([FromBody] BankTransferWebhookRequest request)
         {
             var expectedSecret = _emailSettings.WebhookSecret ?? string.Empty;
-            if (!string.IsNullOrWhiteSpace(expectedSecret) && !string.Equals(request.Secret, expectedSecret, StringComparison.Ordinal))
+            if (string.IsNullOrWhiteSpace(expectedSecret) ||
+                !string.Equals(request.Secret, expectedSecret, StringComparison.Ordinal))
                 return Unauthorized(new { message = "Sai webhook secret." });
 
             var orderId = ParseOrderCode(request.OrderCode, request.TransferContent);
