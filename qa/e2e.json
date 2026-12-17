@@ -1,0 +1,26 @@
+[
+  {
+    "name": "E2E-01  Đăng ký tài khoản mới qua giao diện và được đăng nhập",
+    "status": "PASS"
+  },
+  {
+    "name": "E2E-02  Thêm sản phẩm vào giỏ, đặt hàng COD, đơn và tồn kho lưu trong D1",
+    "status": "PASS"
+  },
+  {
+    "name": "E2E-03  Theo dõi đơn hàng hiển thị đơn vừa đặt và cho phép hủy",
+    "status": "PASS"
+  },
+  {
+    "name": "E2E-04  Quản trị viên đăng nhập, chuyển trạng thái đơn qua danh sách hợp lệ, lịch sử cập nhật",
+    "status": "PASS"
+  },
+  {
+    "name": "E2E-05  Quên mật khẩu: bước 1 trả thông báo chung, không lộ tài khoản",
+    "status": "PASS"
+  },
+  {
+    "name": "E2E-06  Trang quản trị bị chặn khi chưa đăng nhập",
+    "status": "PASS"
+  }
+]
