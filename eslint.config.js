@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['node_modules', '.wrangler', 'legacy-dotnet', 'wwwroot/lib', 'dist'] },
+  { ignores: ['node_modules', '.wrangler', 'legacy-dotnet', 'wwwroot/lib', 'dist', 'qa'] },
   js.configs.recommended,
   ...tseslint.configs.recommended.map((c) => ({ ...c, files: ['**/*.ts'] })),
   {
