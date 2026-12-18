@@ -2,13 +2,13 @@
 
 ## 1. Tài nguyên
 
-| Tài nguyên                      | Tên / ID                                           | Ghi chú                                                                         |
-| ------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Worker                          | `lynmart-web`                                      | `wrangler.jsonc`; URL dự kiến `https://lynmart.pages.dev` |
-| Static Assets                   | thư mục `wwwroot/`                                 | `run_worker_first: ["/api/*"]`, trang không tồn tại → 404                       |
-| D1                              | `lynmart` – `26584c30-d84a-49db-a251-63dfa050ff9e` | binding `DB`, duy nhất cho production; **đã tạo và nạp dữ liệu 2026-12-16**     |
-| Cron                            | `*/5 * * * *`                                      | hủy đơn QR quá hạn                                                              |
-| Tài nguyên khác trong tài khoản | Worker `ai`, `m`; D1 `naw-store-qa-20261215`       | không thuộc dự án này, không bị thay đổi                                        |
+| Tài nguyên                      | Tên / ID                                           | Ghi chú                                                                     |
+| ------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------- |
+| Worker                          | `lynmart-web`                                      | `wrangler.jsonc`; URL dự kiến `https://lynmart.pages.dev`                   |
+| Static Assets                   | thư mục `wwwroot/`                                 | `run_worker_first: ["/api/*"]`, trang không tồn tại → 404                   |
+| D1                              | `lynmart` – `26584c30-d84a-49db-a251-63dfa050ff9e` | binding `DB`, duy nhất cho production; **đã tạo và nạp dữ liệu 2026-12-16** |
+| Cron                            | `*/5 * * * *`                                      | hủy đơn QR quá hạn                                                          |
+| Tài nguyên khác trong tài khoản | Worker `ai`, `m`; D1 `naw-store-qa-20261215`       | không thuộc dự án này, không bị thay đổi                                    |
 
 ## 2. Biến môi trường
 

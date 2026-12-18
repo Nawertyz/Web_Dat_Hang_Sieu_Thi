@@ -1,5 +1,22 @@
-{ "url": "https://lynmart.pages.dev",
-  "pages": [ { "name": "home", "path": "/" }, { "name": "cart", "path": "/cart.html" }, { "name": "login", "path": "/login.html", "expect": "Đăng nhập" }, { "name": "store-map", "path": "/store-map.html" } ],
-  "login": { "path": "/login.html", "user": "#login-phone", "pass": "#login-password", "submit": "#login-submit-btn",
-    "username": "0901111111", "password": "123456",
-    "after": [ { "name": "home-logged-in", "path": "/" }, { "name": "profile", "path": "/profile.html" }, { "name": "tracking", "path": "/tracking.html" } ] } }
+{
+  "url": "https://lynmart.pages.dev",
+  "pages": [
+    { "name": "home", "path": "/" },
+    { "name": "cart", "path": "/cart.html" },
+    { "name": "login", "path": "/login.html", "expect": "Đăng nhập" },
+    { "name": "store-map", "path": "/store-map.html" }
+  ],
+  "login": {
+    "path": "/login.html",
+    "user": "#login-phone",
+    "pass": "#login-password",
+    "submit": "#login-submit-btn",
+    "username": "0901111111",
+    "password": "123456",
+    "after": [
+      { "name": "home-logged-in", "path": "/" },
+      { "name": "profile", "path": "/profile.html" },
+      { "name": "tracking", "path": "/tracking.html" }
+    ]
+  }
+}

@@ -10,26 +10,26 @@ Website bán hàng tạp hóa trực tuyến: khách xem sản phẩm, quản l�
 
 **https://lynmart.pages.dev** — Cloudflare Workers + D1, gói Free, dữ liệu mẫu (71 sản phẩm, 17 tài khoản, 15 đơn).
 
-| Vai trò | Đăng nhập | Mật khẩu | Trang |
-|---|---|---|---|
+| Vai trò    | Đăng nhập    | Mật khẩu | Trang                                |
+| ---------- | ------------ | -------- | ------------------------------------ |
 | Khách hàng | `0901111111` | `123456` | https://lynmart.pages.dev/login.html |
-| Nhân viên | `0901000003` | `123456` | https://lynmart.pages.dev/admin/ |
-| Quản trị | `admin` | `123456` | https://lynmart.pages.dev/admin/ |
+| Nhân viên  | `0901000003` | `123456` | https://lynmart.pages.dev/admin/     |
+| Quản trị   | `admin`      | `123456` | https://lynmart.pages.dev/admin/     |
 
 > **Thanh toán trên bản demo là giả lập** (`DEMO_MODE=1`): mã QR là ảnh "DEMO – Thanh toán giả lập – Không chuyển tiền thật", thông tin ngân hàng được che. Mật khẩu `123456` chỉ dùng cho dữ liệu mẫu công khai.
 
-| Trang chủ (máy tính) | Trang chủ đã đăng nhập (điện thoại) |
-|---|---|
+| Trang chủ (máy tính)                                          | Trang chủ đã đăng nhập (điện thoại)                                                                              |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | ![Trang chủ](evidence/production/2026-12-17/desktop-home.png) | <img src="evidence/production/2026-12-17/mobile-home-logged-in.png" width="260" alt="Trang chủ trên điện thoại"> |
 
 ## Kết quả kiểm thử (17/12/2026)
 
-| Hạng mục | Kết quả | Minh chứng |
-|---|---|---|
-| Unit + tích hợp trên Worker thật và D1 local | 55/55 | `npm test`, CI |
-| E2E trình duyệt (môi trường thử) | 6/6 | [docs/qa-20261217/e2e.json](qa-20261217/e2e.json) |
+| Hạng mục                                                    | Kết quả                                                                       | Minh chứng                                        |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------- |
+| Unit + tích hợp trên Worker thật và D1 local                | 55/55                                                                         | `npm test`, CI                                    |
+| E2E trình duyệt (môi trường thử)                            | 6/6                                                                           | [docs/qa-20261217/e2e.json](qa-20261217/e2e.json) |
 | Production, Chromium desktop + mobile, đăng nhập khách thật | 16/16 trang (gồm bước xác nhận đăng nhập), 0 lỗi console/server, 0 tràn ngang | [docs/evidence/production/](evidence/production/) |
-| D1 production sau khi nạp mẫu | tồn kho âm = 0 | workflow Deploy |
+| D1 production sau khi nạp mẫu                               | tồn kho âm = 0                                                                | workflow Deploy                                   |
 
 Hồ sơ QA: [QA_PORTFOLIO.md](../QA_PORTFOLIO.md) · Nghiệm thu: [ACCEPTANCE_REPORT.md](../ACCEPTANCE_REPORT.md).
 **Giới hạn:** cần thử SMTP, webhook SePay và chuyển dữ liệu SQL Server thật.
@@ -114,11 +114,11 @@ Tự động bằng GitHub Actions (`.github/workflows/deploy.yml`) khi push lê
 `JWT_SECRET`/`WEBHOOK_SECRET` nếu chưa có (không in ra log) → `wrangler deploy` → nạp `seeds/demo_seed.sql` nếu database trống
 → smoke test. Sau đó `prod-check.yml` kiểm tra trang thật bằng Chromium (desktop + mobile) và lưu ảnh vào `docs/evidence/production/`.
 
-| Thành phần | Giá trị |
-|---|---|
+| Thành phần        | Giá trị                                                                           |
+| ----------------- | --------------------------------------------------------------------------------- |
 | Địa chỉ công khai | `https://lynmart.pages.dev` (Pages chỉ chuyển tiếp tới Worker; `workers.dev` tắt) |
-| Database | D1 `lynmart` (một database chính thức) |
-| Secret GitHub | `CLOUDFLARE_API_TOKEN` |
+| Database          | D1 `lynmart` (một database chính thức)                                            |
+| Secret GitHub     | `CLOUDFLARE_API_TOKEN`                                                            |
 
 Triển khai thủ công:
 
