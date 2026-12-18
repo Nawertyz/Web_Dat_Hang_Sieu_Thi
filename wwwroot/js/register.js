@@ -14,9 +14,10 @@ async function submitRegister() {
     if (!ok) return;
     try {
         const profile = await registerApi({ fullName, phone, email, password });
-        setUserProfile({ fullName: profile.fullName, phone: profile.phone, email: profile.email, address: profile.address, maKH: profile.maKH, role: profile.role || 'Customer' });
-        setUserRole(profile.role || 'Customer');
-        setCurrentPhone(profile.phone); setLoggedIn(true); await syncCartAfterAuth(); showToast('Tạo tài khoản thành công', '#00853e');
+        setUserProfile({ fullName: profile.fullName, phone: profile.phone, email: profile.email, address: profile.address, maKH: profile.maKH, role: profile.role || 'KhachHang' });
+        setAuthToken(profile.token);
+        setUserRole(profile.role || 'KhachHang');
+        setCurrentPhone(profile.phone); setLoggedIn(true); await syncCartAfterAuth(); showToast('Tạo tài khoản thành công', '#2E7D4F');
         setTimeout(() => { location.href = '/index.html'; }, 250);
     } catch (e) {
         const msg = e.message || 'Đăng ký thất bại';

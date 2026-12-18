@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -262,6 +262,8 @@
         }
     .admin-shell-responsive{width:100%;overflow-x:auto}@media (max-width: 992px){.top-header{padding:10px 12px!important;flex-wrap:wrap;gap:10px}.top-header .header-icons{margin-left:0!important}.d-flex.flex-nowrap{flex-wrap:wrap!important}.sidebar{min-width:100%!important;min-height:auto!important}.nav.flex-column{display:grid!important;grid-template-columns:1fr 1fr;gap:0}.content-wrapper{padding:10px!important}.main-content{padding:14px!important;min-height:auto!important}.table th,.table td{white-space:nowrap}.page-header{flex-direction:column;align-items:flex-start;gap:10px}.filter-bar,.search-bar,.stats-row,.charts-section,.tab-content{overflow-x:auto}}@media (max-width: 640px){.nav.flex-column{grid-template-columns:1fr}.top-header .logo{font-size:20px!important}}
 @media (max-width: 992px){.content-wrapper{width:100% !important;overflow-x:auto}.main-content{min-width:760px}.table{min-width:760px}}@media (max-width: 640px){.main-content{min-width:680px}.top-header .d-flex.gap-2{display:none!important}}</style>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
     <div class="top-header d-flex justify-content-between align-items-center">
@@ -297,12 +299,7 @@
 
                 <table class="table">
                     <thead><tr><th>Mã KH</th><th>Họ tên</th><th>SĐT</th><th>Email</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-                    <tbody>
-                        <tr><td class="text-id">KH001</td><td>Nguyễn An</td><td>0912345678</td><td>an@gmail.com</td><td>Hoạt động</td><td class="action-links"><a href="#" style="color:#666">Xem</a></td></tr>
-                        <tr><td class="text-id">KH002</td><td>Lê Mai</td><td>0934567890</td><td>mai@gmail.com</td><td>Hoạt động</td><td class="action-links"><a href="#" style="color:#666">Xem</a></td></tr>
-                        <tr><td class="text-id">KH003</td><td>Dương Thắng</td><td>0911122333</td><td>thang@gmail.com</td><td class="text-danger">Bị khóa</td><td class="action-links"><a href="#" style="color:#666">Xem</a></td></tr>
-                        <tr><td class="text-id">KH004</td><td>Trần Minh</td><td>0945678901</td><td>minh@gmail.com</td><td>Hoạt động</td><td class="action-links"><a href="#" style="color:#e50a14">Xem</a></td></tr>
-                    </tbody>
+                    <tbody><tr class="row-loading"><td colspan="12">Đang tải dữ liệu…</td></tr></tbody>
                 </table>
                 <div class="d-flex justify-content-between align-items-center pagination-area">
                     <span>4 khách hàng | Trang <span class="text-danger fw-bold">1/1</span></span>
@@ -332,6 +329,7 @@
     </div>
     <script src="/js/api.js"></script>
     <script src="/js/admin-auth.js"></script>
+    <script src="/js/admin-form.js"></script>
     <script src="/js/admin.js"></script>
 </body>
 </html>

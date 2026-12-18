@@ -1,4 +1,4 @@
-﻿(function(){
+(function(){
   const money = v => `đ${Number(v || 0).toLocaleString('vi-VN')}`;
   const qs = s => document.querySelector(s);
   const qsa = s => [...document.querySelectorAll(s)];
@@ -70,26 +70,34 @@
     applyReadOnlyUI();
   }
   async function addProduct(){ if(isReadOnlyStaff) return blockReadOnlyAction();
-    const tenSP = prompt('Tên sản phẩm:'); if(!tenSP) return;
-    const gia = Number(prompt('Giá:', '10000')); if(!gia && gia !== 0) return;
-    const soLuongTon = Number(prompt('Tồn kho:', '0')); if(Number.isNaN(soLuongTon)) return;
-    const maLoai = Number(prompt('Mã loại:\n' + adminState.categories.map(x => `${x.maLoai} - ${x.tenLoai}`).join('\n'), adminState.categories[0]?.maLoai || 1));
-    const maNCC = Number(prompt('Mã nhà cung cấp:\n' + adminState.suppliers.map(x => `${x.maNCC} - ${x.tenNCC}`).join('\n'), adminState.suppliers[0]?.maNCC || 1));
-    const hinhAnh = prompt('Ảnh sản phẩm (URL hoặc tên file trong /images):', 'download (9).jpg'); if(!hinhAnh) return showMsg('Bạn cần nhập ảnh sản phẩm'); const moTa = prompt('Thông tin sản phẩm / mô tả:', '') || ''; await createAdminProductApi({ tenSP, gia, soLuongTon, maLoai, maNCC, moTa, trangThai: soLuongTon > 0 ? 'Còn hàng' : 'Hết hàng', hinhAnh });
-    showMsg('Đã thêm sản phẩm'); await loadProducts();
+    const saved = await adminForm({ title: 'Thêm sản phẩm', submitLabel: 'Thêm sản phẩm', fields: [
+      { name: 'tenSP', label: 'Tên sản phẩm', required: true, maxLength: 200, value: null?.tenSP },
+      { name: 'gia', label: 'Giá bán (đồng)', type: 'number', required: true, min: 0, step: 100, value: null?.gia ?? '' },
+      { name: 'soLuongTon', label: 'Tồn kho', type: 'number', required: true, min: 0, value: null?.soLuongTon ?? 0 },
+      { name: 'maLoai', label: 'Danh mục', type: 'select', required: true, options: adminState.categories.map(x => ({ value: x.maLoai, label: x.tenLoai })), value: null?.maLoai },
+      { name: 'maNCC', label: 'Nhà cung cấp', type: 'select', required: true, options: adminState.suppliers.map(x => ({ value: x.maNCC, label: x.tenNCC })), value: null?.maNCC },
+      { name: 'hinhAnh', label: 'Ảnh sản phẩm', required: true, maxLength: 255, value: null?.hinhAnh, hint: 'Tên file trong thư mục /images (ví dụ milo.jpg) hoặc đường dẫn https://' },
+      { name: 'moTa', label: 'Mô tả', type: 'textarea', maxLength: 2000, value: null?.moTa },
+    ],
+      onSubmit: v => createAdminProductApi({ ...v, maLoai: Number(v.maLoai), maNCC: Number(v.maNCC) }) });
+    if(saved){ showMsg('Đã thêm sản phẩm'); await loadProducts(); }
   }
   async function editProduct(id){ if(isReadOnlyStaff) return blockReadOnlyAction();
     const item = adminState.products.find(x => x.maSP === id); if(!item) return;
-    const tenSP = prompt('Sửa tên sản phẩm:', item.tenSP); if(!tenSP) return;
-    const gia = Number(prompt('Sửa giá:', item.gia));
-    const soLuongTon = Number(prompt('Sửa tồn kho:', item.soLuongTon));
-    const maLoai = Number(prompt('Sửa mã loại:', item.maLoai));
-    const maNCC = Number(prompt('Sửa mã nhà cung cấp:', item.maNCC));
-    const hinhAnh = prompt('Sửa ảnh sản phẩm:', item.hinhAnh || ''); const moTa = prompt('Sửa thông tin sản phẩm / mô tả:', item.moTa || '') || item.moTa || ''; await updateAdminProductApi(id, { tenSP, gia, soLuongTon, maLoai, maNCC, moTa, trangThai: soLuongTon > 0 ? 'Còn hàng' : 'Hết hàng', hinhAnh: hinhAnh || item.hinhAnh });
-    showMsg('Đã cập nhật sản phẩm'); await loadProducts();
+    const saved = await adminForm({ title: `Sửa sản phẩm #SP${id}`, fields: [
+      { name: 'tenSP', label: 'Tên sản phẩm', required: true, maxLength: 200, value: item?.tenSP },
+      { name: 'gia', label: 'Giá bán (đồng)', type: 'number', required: true, min: 0, step: 100, value: item?.gia ?? '' },
+      { name: 'soLuongTon', label: 'Tồn kho', type: 'number', required: true, min: 0, value: item?.soLuongTon ?? 0 },
+      { name: 'maLoai', label: 'Danh mục', type: 'select', required: true, options: adminState.categories.map(x => ({ value: x.maLoai, label: x.tenLoai })), value: item?.maLoai },
+      { name: 'maNCC', label: 'Nhà cung cấp', type: 'select', required: true, options: adminState.suppliers.map(x => ({ value: x.maNCC, label: x.tenNCC })), value: item?.maNCC },
+      { name: 'hinhAnh', label: 'Ảnh sản phẩm', required: true, maxLength: 255, value: item?.hinhAnh, hint: 'Tên file trong thư mục /images (ví dụ milo.jpg) hoặc đường dẫn https://' },
+      { name: 'moTa', label: 'Mô tả', type: 'textarea', maxLength: 2000, value: item?.moTa },
+    ],
+      onSubmit: v => updateAdminProductApi(id, { ...v, maLoai: Number(v.maLoai), maNCC: Number(v.maNCC), trangThai: v.soLuongTon > 0 ? 'Còn hàng' : 'Hết hàng' }) });
+    if(saved){ showMsg('Đã cập nhật sản phẩm'); await loadProducts(); }
   }
-  async function removeProduct(id){ if(isReadOnlyStaff) return blockReadOnlyAction(); if(!confirm('Xóa sản phẩm này?')) return; await deleteAdminProductApi(id); showMsg('Đã xóa sản phẩm'); await loadProducts(); }
-
+  async function removeProduct(id){ if(isReadOnlyStaff) return blockReadOnlyAction(); if(!confirm('Xóa sản phẩm này? Sản phẩm đã có trong đơn hàng sẽ chỉ được chuyển sang Hết hàng.')) return;
+    try { const res = await deleteAdminProductApi(id); showMsg(res?.message || 'Đã xóa sản phẩm'); await loadProducts(); } catch (e) { showMsg(e.message || 'Xóa thất bại'); } }
   async function initOrders(){
     qsa('.filter-bar button')[0]?.addEventListener('click', loadOrders);
     document.getElementById('order-status-filter')?.addEventListener('change', loadOrders);
@@ -105,21 +113,42 @@
     if(inputs[0]?.value) params.set('q', inputs[0].value); if(statusFilter?.value) params.set('status', statusFilter.value); if(inputs[1]?.value) params.set('from', inputs[1].value); if(inputs[2]?.value) params.set('to', inputs[2].value);
     adminState.orders = await getAdminOrdersApi(params.toString());
     const tbody = qs('#admin-order-list');
-    tbody.innerHTML = adminState.orders.map(x => `<tr><td class="text-id">${x.code}</td><td>${esc(x.customerName)}</td><td>${fmtDate(x.ngayDat)}</td><td>${money(x.tongTien)}</td><td>${esc(x.trangThai)}</td><td class="action-links"><a href="#" class="view-order" data-id="${x.maDH}">Xem</a></td></tr>`).join('');
+    tbody.innerHTML = adminState.orders.map(x => `<tr><td class="text-id">${x.code}</td><td>${esc(x.customerName)}</td><td>${fmtDate(x.ngayDat)}</td><td>${money(x.tongTien)}</td><td><span class="badge-status">${esc(x.trangThai)}</span></td><td class="action-links"><a href="#" class="view-order" data-id="${x.maDH}">Xem</a></td></tr>`).join('');
     qsa('.view-order').forEach(a => a.onclick = e => { e.preventDefault(); selectOrder(Number(a.dataset.id)); });
     setText(qs('.pagination-area span'), `${adminState.orders.length} đơn hàng | Trang 1/1`);
     const targetId = selectedId && adminState.orders.some(x => x.maDH === selectedId) ? selectedId : adminState.orders[0]?.maDH;
     if(targetId) await selectOrder(targetId);
   }
   async function selectOrder(id){ adminState.orderDetail = await getAdminOrderDetailApi(id); renderOrderDetail(); }
+  /** Detail panel: customer, items, a status selector limited to transitions the API allows, and the history. */
   function renderOrderDetail(){ const d = adminState.orderDetail; if(!d) return; const box = qs('.detail-box');
-    const left = box.querySelector('.detail-info'); left.innerHTML = `<strong>Khách hàng:</strong> ${esc(d.customerName)}<br><strong>SĐT:</strong> ${esc(d.phone)}<br><strong>Địa chỉ:</strong> ${esc(d.address)}<br><strong>Ghi chú:</strong> ${esc(d.note || 'Không có')}<br><strong>Thanh toán:</strong> ${esc(d.paymentMethod)}<br><strong>Trạng thái:</strong> ${esc(d.trangThai)}${d.lyDoHuy ? `<br><strong>Lý do hủy:</strong> ${esc(d.lyDoHuy)}` : ''}`;
+    const left = box.querySelector('.detail-info');
+    left.innerHTML = `<strong>Khách hàng:</strong> ${esc(d.customerName)}<br><strong>SĐT:</strong> ${esc(d.phone)}<br><strong>Địa chỉ:</strong> ${esc(d.address)}<br><strong>Ghi chú:</strong> ${esc(d.note || 'Không có')}<br><strong>Thanh toán:</strong> ${esc(d.paymentMethod)} – ${esc(d.paymentStatus || '')}<br><strong>Trạng thái:</strong> ${esc(d.trangThai)}${d.lyDoHuy ? `<br><strong>Lý do hủy:</strong> ${esc(d.lyDoHuy)}` : ''}`;
     const tbody = box.querySelector('table tbody'); tbody.innerHTML = d.items.map(x => `<tr><td>${esc(x.tenSP)}</td><td>${money(x.donGia)}</td><td>${x.soLuong}</td><td>${money(x.thanhTien)}</td></tr>`).join('') + `<tr><td colspan="3" class="text-end fw-bold">Tổng tiền:</td><td class="fw-bold">${money(d.tongTien)}</td></tr>`;
     box.querySelector('h6').textContent = `Chi tiết đơn hàng ${d.code}`;
+    const allowed = (d.allowedStatuses || []).filter(x => x !== 'Đã hủy');
+    let picker = box.querySelector('#order-next-status');
+    if(!picker){ picker = document.createElement('select'); picker.id = 'order-next-status'; picker.setAttribute('aria-label', 'Trạng thái mới'); picker.style.marginRight = '8px'; const btn = qsa('.btn-action.btn-update')[0]; btn?.parentNode.insertBefore(picker, btn); }
+    picker.innerHTML = allowed.length ? allowed.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('') : '<option value="">Không còn bước tiếp theo</option>';
+    picker.disabled = !allowed.length || isReadOnlyStaff;
+    const upd = qsa('.btn-action.btn-update')[0]; if(upd) upd.disabled = !allowed.length || isReadOnlyStaff;
+    const cancel = qsa('.btn-action.btn-cancel')[0]; if(cancel) cancel.disabled = !(d.allowedStatuses || []).includes('Đã hủy') || isReadOnlyStaff;
+    let hist = box.querySelector('.order-history');
+    if(!hist){ hist = document.createElement('div'); hist.className = 'order-history'; box.appendChild(hist); }
+    const fmt = x => { const t = new Date(x); return isNaN(t) ? '' : t.toLocaleString('vi-VN', { hour12: false }); };
+    hist.innerHTML = `<h5>Lịch sử trạng thái</h5><ol>${(d.history || []).map(h => `<li><time>${fmt(h.thoiGian)}</time><span><strong>${esc(h.trangThai)}</strong>${h.ghiChu ? ' – ' + esc(h.ghiChu) : ''}</span></li>`).join('')}</ol>`;
   }
-  async function updateOrderStatus(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.orderDetail; if(!d) return; const trangThai = (prompt('Nhập trạng thái mới:\nChờ xử lý / Đã xác nhận / Đang chuẩn bị / Đang giao / Hoàn thành / Hủy', d.trangThai) || '').trim(); if(!trangThai) return; await updateAdminOrderStatusApi(d.maDH, { trangThai }); if(adminState.orderDetail) adminState.orderDetail.trangThai = trangThai; const orderRow = adminState.orders.find(x => x.maDH === d.maDH); if(orderRow) orderRow.trangThai = trangThai; renderOrderDetail(); const currentId = d.maDH; await loadOrders(currentId); await selectOrder(currentId); showMsg('Đã cập nhật trạng thái'); }
-  async function cancelOrder(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.orderDetail; if(!d) return; const lyDoHuy = prompt('Nhập lý do hủy đơn:', d.lyDoHuy || 'Hết hàng'); if(lyDoHuy === null) return; try { setBusy('Đang hủy đơn hàng...'); await cancelAdminOrderApi(d.maDH, { lyDoHuy }); const currentId = d.maDH; await loadOrders(currentId); clearBusy(); showMsg('Đã hủy đơn'); } catch (e) { clearBusy(); showMsg(e?.message || 'Hủy đơn thất bại'); } }
-
+  async function updateOrderStatus(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.orderDetail; if(!d) return;
+    const trangThai = document.getElementById('order-next-status')?.value || ''; if(!trangThai) return;
+    if(!confirm(`Chuyển đơn ${d.code} sang "${trangThai}"?`)) return;
+    try { setBusy('Đang cập nhật trạng thái đơn hàng...'); await updateAdminOrderStatusApi(d.maDH, { trangThai }); await loadOrders(d.maDH); clearBusy(); showMsg('Đã cập nhật trạng thái'); }
+    catch (e) { clearBusy(); showMsg(e?.message || 'Cập nhật trạng thái thất bại'); }
+  }
+  async function cancelOrder(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.orderDetail; if(!d) return;
+    const saved = await adminForm({ title: `Hủy đơn ${d.code}`, submitLabel: 'Hủy đơn hàng', fields: [{ name: 'lyDoHuy', label: 'Lý do hủy', type: 'textarea', required: true, maxLength: 500, hint: 'Khách hàng nhận được lý do này qua email và thông báo. Hàng sẽ được hoàn lại kho.' }],
+      onSubmit: v => cancelAdminOrderApi(d.maDH, v) });
+    if(saved){ await loadOrders(d.maDH); showMsg('Đã hủy đơn'); }
+  }
   async function initCustomers(){
     qs('.search-bar button')?.addEventListener('click', loadCustomers);
     await loadCustomers();
@@ -142,8 +171,19 @@
   async function selectCustomer(id){ adminState.customerDetail = await getAdminCustomerDetailApi(id); renderCustomerInfo(); }
   function renderCustomerInfo(){ const d = adminState.customerDetail; if(!d) return; const right = qs('.detail-content .col-md-9'); right.innerHTML = `<div><span class="info-label">Họ tên:</span> ${esc(d.tenKH)}</div><div><span class="info-label">SĐT:</span> ${esc(d.soDienThoai)}</div><div><span class="info-label">Email:</span> ${esc(d.email)}</div><div><span class="info-label">Địa chỉ:</span> ${esc(d.diaChi)}</div><div><span class="info-label">Tổng tiền đã mua:</span> <strong>${money(d.tongTienDaMua)}</strong></div><div><span class="info-label">Trạng thái:</span> <strong>${d.isLocked ? 'Bị khóa' : 'Hoạt động'}</strong></div>${d.lockReason ? `<div><span class="info-label">Lý do khóa:</span> ${esc(d.lockReason)}</div>` : ''}`; }
   function renderCustomerOrders(){ const d = adminState.customerDetail; if(!d) return; const right = qs('.detail-content .col-md-9'); right.innerHTML = d.orders?.length ? d.orders.map(x => `<div style="padding:8px 0;border-bottom:1px solid #eee">Đơn #ORDER${x.maDH} - ${fmtDate(x.ngayDat)} - ${esc(x.trangThai)} - <strong>${money(x.tongTien)}</strong></div>`).join('') : '<div>Khách hàng chưa có đơn hàng.</div>'; }
-  async function editCustomer(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.customerDetail; if(!d) return; const tenKH = prompt('Họ tên:', d.tenKH); if(!tenKH) return; const soDienThoai = prompt('SĐT:', d.soDienThoai) || d.soDienThoai; const email = prompt('Email:', d.email) || d.email; const diaChi = prompt('Địa chỉ:', d.diaChi) || d.diaChi; await updateAdminCustomerApi(d.maKH, { tenKH, soDienThoai, email, diaChi }); showMsg('Đã cập nhật khách hàng'); await loadCustomers(); await selectCustomer(d.maKH); }
-  async function lockCustomer(isLocked){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.customerDetail; if(!d) return; let reason = ''; if(isLocked){ reason = (prompt('Nhập lý do khóa tài khoản:', d.lockReason || '') || '').trim(); if(!reason) return showMsg('Phải nhập lý do khóa tài khoản'); } await updateAdminCustomerLockApi(d.maKH, { isLocked, reason }); showMsg(isLocked ? 'Đã khóa tài khoản và gửi email thông báo' : 'Đã mở khóa tài khoản'); await loadCustomers(); await selectCustomer(d.maKH); }
+  async function editCustomer(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.customerDetail; if(!d) return;
+    const saved = await adminForm({ title: `Sửa khách hàng KH${d.maKH}`, fields: [
+      { name: 'tenKH', label: 'Họ tên', required: true, maxLength: 100, value: d.tenKH },
+      { name: 'soDienThoai', label: 'Số điện thoại', type: 'tel', required: true, maxLength: 15, value: d.soDienThoai, hint: 'Đổi số điện thoại cũng đổi tên đăng nhập của khách.' },
+      { name: 'email', label: 'Email', type: 'email', maxLength: 100, value: d.email },
+      { name: 'diaChi', label: 'Địa chỉ', maxLength: 200, value: d.diaChi },
+    ], onSubmit: v => updateAdminCustomerApi(d.maKH, v) });
+    if(saved){ showMsg('Đã cập nhật khách hàng'); await loadCustomers(); }
+  }
+  async function lockCustomer(isLocked){ if(isReadOnlyStaff) return blockReadOnlyAction(); const d = adminState.customerDetail; if(!d) return;
+    if(!isLocked){ if(!confirm(`Mở khóa tài khoản ${d.tenKH}?`)) return; try { await updateAdminCustomerLockApi(d.maKH, { isLocked: false, reason: '' }); } catch(e){ return showMsg(e.message); } }
+    else { const saved = await adminForm({ title: `Khóa tài khoản ${d.tenKH}`, submitLabel: 'Khóa tài khoản', fields: [{ name: 'reason', label: 'Lý do khóa', type: 'textarea', required: true, maxLength: 500, value: d.lockReason, hint: 'Khách hàng thấy lý do này khi đăng nhập và qua email.' }], onSubmit: v => updateAdminCustomerLockApi(d.maKH, { isLocked: true, reason: v.reason }) }); if(!saved) return; }
+    showMsg(isLocked ? 'Đã khóa tài khoản và gửi email thông báo' : 'Đã mở khóa tài khoản'); await loadCustomers(); await selectCustomer(d.maKH); }
 
   async function initEmployees(){
     qs('.btn-add')?.addEventListener('click', addEmployee);
@@ -161,9 +201,27 @@
     applyReadOnlyUI();
   }
   function selectEmployee(id, promptEdit){ const emp = adminState.employees.find(x => x.maNV === id); if(!emp) return; adminState.selectedEmployeeId = id; const checks = qsa('.permission-table input:not([disabled])'); const p = emp.permissions || {}; [p.canManageProducts, p.canManageOrders, p.canManageCustomers, p.canViewReports, p.canManageEmployees].forEach((v, idx) => { if(checks[idx]) checks[idx].checked = !!v; }); if(promptEdit) editEmployee(id); }
-  async function addEmployee(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const tenNV = prompt('Họ tên:'); if(!tenNV) return; const soDienThoai = prompt('SĐT:'); if(!soDienThoai) return; const email = prompt('Email:') || ''; const username = prompt('Tên đăng nhập:', soDienThoai) || soDienThoai; const password = prompt('Mật khẩu:', '123456') || '123456'; const role = prompt('Vai trò (Admin/NhanVien):', 'NhanVien') || 'NhanVien'; await createAdminEmployeeApi({ tenNV, soDienThoai, email, username, password, role }); showMsg('Đã thêm nhân viên'); await loadEmployees(); }
-  async function editEmployee(id){ if(isReadOnlyStaff) return blockReadOnlyAction(); const emp = adminState.employees.find(x => x.maNV === id); if(!emp) return; const tenNV = prompt('Họ tên:', emp.tenNV); if(!tenNV) return; const soDienThoai = prompt('SĐT:', emp.soDienThoai) || emp.soDienThoai; const email = prompt('Email:', emp.email) || emp.email; const username = prompt('Tên đăng nhập:', emp.username || soDienThoai) || emp.username || soDienThoai; const password = prompt('Mật khẩu mới (để trống nếu giữ nguyên):', '') || ''; const role = prompt('Vai trò (Admin/NhanVien):', emp.role) || emp.role; await updateAdminEmployeeApi(id, { tenNV, soDienThoai, email, username, password, role }); showMsg('Đã cập nhật nhân viên'); await loadEmployees(); selectEmployee(id, false); }
-  async function savePermissions(){ if(isReadOnlyStaff) return blockReadOnlyAction(); if(!adminState.selectedEmployeeId) return; const checks = qsa('.permission-table input:not([disabled])'); const payload = { isLocked: false, canManageProducts: checks[0]?.checked, canManageOrders: checks[1]?.checked, canManageCustomers: checks[2]?.checked, canViewReports: checks[3]?.checked, canManageEmployees: checks[4]?.checked };
+  async function addEmployee(){ if(isReadOnlyStaff) return blockReadOnlyAction();
+    const saved = await adminForm({ title: 'Thêm nhân viên', submitLabel: 'Tạo tài khoản', fields: [
+      { name: 'tenNV', label: 'Họ tên', required: true, maxLength: 100, value: null?.tenNV },
+      { name: 'soDienThoai', label: 'Số điện thoại', type: 'tel', required: true, maxLength: 15, value: null?.soDienThoai },
+      { name: 'email', label: 'Email', type: 'email', required: true, maxLength: 100, value: null?.email },
+      { name: 'username', label: 'Tên đăng nhập', required: true, maxLength: 50, value: null?.username, hint: 'Mặc định là số điện thoại.' },
+      { name: 'password', label: 'Mật khẩu', type: 'password', required: true, autocomplete: 'new-password', hint: 'Tối thiểu 6 ký tự. Gửi riêng cho nhân viên.' },
+    ], onSubmit: v => createAdminEmployeeApi(v) });
+    if(saved){ showMsg('Đã thêm nhân viên'); await loadEmployees(); }
+  }
+  async function editEmployee(id){ if(isReadOnlyStaff) return blockReadOnlyAction(); const emp = adminState.employees.find(x => x.maNV === id); if(!emp) return;
+    const saved = await adminForm({ title: `Sửa nhân viên NV${id}`, fields: [
+      { name: 'tenNV', label: 'Họ tên', required: true, maxLength: 100, value: emp?.tenNV },
+      { name: 'soDienThoai', label: 'Số điện thoại', type: 'tel', required: true, maxLength: 15, value: emp?.soDienThoai },
+      { name: 'email', label: 'Email', type: 'email', required: true, maxLength: 100, value: emp?.email },
+      { name: 'username', label: 'Tên đăng nhập', required: true, maxLength: 50, value: emp?.username, hint: 'Mặc định là số điện thoại.' },
+      { name: 'password', label: 'Mật khẩu mới', type: 'password', required: false, autocomplete: 'new-password', hint: 'Để trống nếu giữ nguyên.' },
+    ], onSubmit: v => updateAdminEmployeeApi(id, v) });
+    if(saved){ showMsg('Đã cập nhật nhân viên'); await loadEmployees(); }
+  }
+  async function savePermissions(){ if(isReadOnlyStaff) return blockReadOnlyAction(); if(!adminState.selectedEmployeeId) return; const checks = qsa('.permission-table input:not([disabled])'); const current = adminState.employees.find(x => x.maNV === adminState.selectedEmployeeId); const payload = { isLocked: !!current?.isLocked, canManageProducts: checks[0]?.checked, canManageOrders: checks[1]?.checked, canManageCustomers: checks[2]?.checked, canViewReports: checks[3]?.checked, canManageEmployees: checks[4]?.checked };
     await updateAdminEmployeePermissionsApi(adminState.selectedEmployeeId, payload); }
   async function changeAdminPassword(){ if(isReadOnlyStaff) return blockReadOnlyAction(); const inputs = qsa('.password-form input'); const oldPassword = inputs[0]?.value || ''; const newPassword = inputs[1]?.value || ''; const confirmPassword = inputs[2]?.value || ''; if(!oldPassword || !newPassword) return showMsg('Nhập đủ mật khẩu'); if(newPassword !== confirmPassword) return showMsg('Xác nhận mật khẩu chưa khớp'); await changeAdminPasswordApi({ oldPassword, newPassword }); showMsg('Đổi mật khẩu admin thành công'); inputs.forEach(i => i.value=''); }
 
@@ -179,11 +237,12 @@
   document.addEventListener('DOMContentLoaded', async () => {
     try {
       applyReadOnlyUI();
-      if(location.pathname.endsWith('/admin/index.html')) await initProducts();
-      else if(location.pathname.endsWith('/admin/orders.html')) await initOrders();
-      else if(location.pathname.endsWith('/admin/customers.html')) await initCustomers();
-      else if(location.pathname.endsWith('/admin/employees.html')) await initEmployees();
-      else if(location.pathname.endsWith('/admin/reports.html')) await initReports();
+      const adminPage = (location.pathname.replace(/\/$/, '/index').split('/').pop() || 'index').replace(/\.html$/, '');
+      if(adminPage === 'index' || adminPage === 'admin') await initProducts();
+      else if(adminPage === 'orders') await initOrders();
+      else if(adminPage === 'customers') await initCustomers();
+      else if(adminPage === 'employees') await initEmployees();
+      else if(adminPage === 'reports') await initReports();
     } catch (e) { console.error(e); alert(e.message || 'Lỗi tải dữ liệu admin'); }
   });
 })();

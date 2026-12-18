@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   function getProfile() {
     try { return JSON.parse(localStorage.getItem('lyn_user_profile') || '{}'); } catch { return {}; }
   }
@@ -44,9 +44,8 @@
       }
     });
     if (isStaff) {
-      const restrictedPages = ['/admin/reports.html', '/admin/employees.html'];
-      const currentPath = location.pathname.toLowerCase();
-      if (restrictedPages.some(x => currentPath.endsWith(x))) {
+      const currentPage = location.pathname.toLowerCase().replace(/\.html$/, '');
+      if (currentPage.endsWith('/reports') || currentPage.endsWith('/employees')) {
         alert('Tài khoản nhân viên không được truy cập mục Báo cáo - Thống kê và Quản lý Nhân viên.');
         location.href = '/admin/index.html';
         return;

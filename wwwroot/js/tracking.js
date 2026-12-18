@@ -1,4 +1,4 @@
-﻿let trackingQrTimer = null;
+let trackingQrTimer = null;
 let trackingQrPoll = null;
 
 function clearTrackingQrTimers(){ clearInterval(trackingQrTimer); clearInterval(trackingQrPoll); }
@@ -29,8 +29,8 @@ async function renderTrackingQr(order){
         const tick = async () => {
             try {
                 const st = await getOrderPaymentStatusApi(order.id);
-                if (st?.paid) { clearTrackingQrTimers(); showToast('Thanh toán thành công', '#00853e'); await renderTrackingPage(); return; }
-                if (st?.expired) { clearTrackingQrTimers(); showToast('Đơn hàng đã hủy vì quá thời hạn thanh toán', '#b91c1c'); await renderTrackingPage(); return; }
+                if (st?.paid) { clearTrackingQrTimers(); showToast('Thanh toán thành công', '#2E7D4F'); await renderTrackingPage(); return; }
+                if (st?.expired) { clearTrackingQrTimers(); showToast('Đơn hàng đã hủy vì quá thời hạn thanh toán', '#B42318'); await renderTrackingPage(); return; }
             } catch {}
             const diff = new Date(qr.expiresAt).getTime() - Date.now();
             const countdown = document.getElementById('track-qr-countdown');
@@ -90,10 +90,10 @@ function renderOrderInfo(order) {
         if (reason === null) return;
         try {
             await cancelOrderApi(order.id, { lyDoHuy: reason });
-            showToast('Hủy đơn hàng thành công', '#00853e');
+            showToast('Hủy đơn hàng thành công', '#2E7D4F');
             await renderTrackingPage();
         } catch (e) {
-            showToast(e.message || 'Không thể hủy đơn hàng', '#b91c1c');
+            showToast(e.message || 'Không thể hủy đơn hàng', '#B42318');
         }
     };
     const timeline = document.getElementById('track-timeline'); timeline.replaceChildren(); getOrderStatusSteps(order).forEach(step => { if (step.st === 'hidden') return; const node = document.getElementById('timeline-item-template').content.firstElementChild.cloneNode(true); node.classList.add(step.st); node.querySelector('.timeline-title').textContent = step.label; node.querySelector('.timeline-time').textContent = step.time; node.querySelector('.timeline-detail').textContent = step.detail || ''; timeline.appendChild(node); });
@@ -101,7 +101,7 @@ function renderOrderInfo(order) {
 }
 function renderOrderList(orders) {
     const list = document.getElementById('orders-list'); list.replaceChildren();
-    orders.forEach(order => { const node = document.getElementById('order-list-item-template').content.firstElementChild.cloneNode(true); node.querySelector('.order-list-code').textContent = '#' + (order.code || order.id); node.querySelector('.order-list-created').textContent = order.createdAtText; node.querySelector('.order-list-receiver').textContent = `${order.receiver} - ${order.phone}`; const badge = node.querySelector('.tracking-status'); badge.textContent = getOrderStatusLabel(order); badge.className = 'tracking-status small ' + getOrderStatusClass(order); node.querySelector('.order-list-total').textContent = money(order.total); node.querySelector('.order-view-link').href = '/tracking.html?order=' + encodeURIComponent(order.id); const cancel = node.querySelector('.order-cancel-link'); cancel.classList.toggle('hidden', !isOrderCancelable(order)); cancel.addEventListener('click', async () => { const reason = prompt('Nhập lý do hủy đơn hàng:', order.cancelReason || 'Tôi muốn hủy đơn hàng'); if (reason === null) return; try { await cancelOrderApi(order.id, { lyDoHuy: reason }); showToast('Hủy đơn hàng thành công', '#00853e'); await renderTrackingPage(); } catch (e) { showToast(e.message || 'Không thể hủy đơn hàng', '#b91c1c'); } }); list.appendChild(node); });
+    orders.forEach(order => { const node = document.getElementById('order-list-item-template').content.firstElementChild.cloneNode(true); node.querySelector('.order-list-code').textContent = '#' + (order.code || order.id); node.querySelector('.order-list-created').textContent = order.createdAtText; node.querySelector('.order-list-receiver').textContent = `${order.receiver} - ${order.phone}`; const badge = node.querySelector('.tracking-status'); badge.textContent = getOrderStatusLabel(order); badge.className = 'tracking-status small ' + getOrderStatusClass(order); node.querySelector('.order-list-total').textContent = money(order.total); node.querySelector('.order-view-link').href = '/tracking.html?order=' + encodeURIComponent(order.id); const cancel = node.querySelector('.order-cancel-link'); cancel.classList.toggle('hidden', !isOrderCancelable(order)); cancel.addEventListener('click', async () => { const reason = prompt('Nhập lý do hủy đơn hàng:', order.cancelReason || 'Tôi muốn hủy đơn hàng'); if (reason === null) return; try { await cancelOrderApi(order.id, { lyDoHuy: reason }); showToast('Hủy đơn hàng thành công', '#2E7D4F'); await renderTrackingPage(); } catch (e) { showToast(e.message || 'Không thể hủy đơn hàng', '#B42318'); } }); list.appendChild(node); });
 }
 async function renderTrackingPage() {
     const orderId = new URLSearchParams(location.search).get('order');
@@ -110,8 +110,8 @@ async function renderTrackingPage() {
         return;
     }
 
-    let orders = [];
-    let order = null;
+    let orders;
+    let order;
 
     try {
         orders = await getOrders();

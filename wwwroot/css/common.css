@@ -1,4 +1,4 @@
-﻿
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,12 +7,12 @@
 }
 
 :root {
-    --r: #e30613;
+    --r: var(--brand);
     --rd: #c60011;
     --g: #00853e;
     --text: #232323;
-    --muted: #6b7280;
-    --line: #ececec;
+    --muted: var(--text-muted);
+    --line: var(--border);
     --bg: #f5f5f5
 }
 
@@ -84,7 +84,7 @@ img {
     .sf svg {
         width: 17px;
         height: 17px;
-        stroke: #9ca3af;
+        stroke: var(--text-subtle);
         fill: none;
         flex-shrink: 0
     }
@@ -96,11 +96,11 @@ img {
         padding: 0 10px;
         background: transparent;
         font-size: 13px;
-        color: #374151
+        color: var(--text-2)
     }
 
         .sf input::placeholder {
-            color: #9ca3af
+            color: var(--text-subtle)
         }
 
 .hd-right {
@@ -205,7 +205,7 @@ img {
     background: none;
     font-size: 14px;
     font-weight: 600;
-    color: #1f2937;
+    color: var(--text);
     cursor: pointer;
     padding: 0 16px 0 0;
     border-right: 1px solid var(--line)
@@ -225,7 +225,7 @@ img {
     align-items: center;
     font-size: 14px;
     font-weight: 600;
-    color: #374151
+    color: var(--text-2)
 }
 
     .nb-link::after {
@@ -291,7 +291,7 @@ img {
     border: 0;
     border-left: 3px solid transparent;
     background: #fff;
-    color: #374151;
+    color: var(--text-2);
     text-align: left;
     appearance: none;
     -webkit-appearance: none;
@@ -300,7 +300,7 @@ img {
 }
 
     .mc:hover, .mc.hov {
-        background: #fff5f5;
+        background: var(--brand-50);
         color: var(--r);
         border-left-color: var(--r);
         font-weight: 600
@@ -325,7 +325,7 @@ img {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: .06em;
-    color: #9ca3af;
+    color: var(--text-subtle);
     margin-bottom: 8px
 }
 
@@ -336,7 +336,7 @@ img {
 }
 
 .bl-item, .sub-item {
-    border: 1px solid #eee;
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 9px 10px;
     font-size: 12px;
@@ -348,7 +348,7 @@ img {
 
     .bl-item:hover, .sub-item:hover {
         border-color: var(--r);
-        background: #fff5f5;
+        background: var(--brand-50);
         color: var(--r)
     }
 
@@ -401,7 +401,7 @@ img {
     padding: 0;
     font-size: 20px;
     font-weight: 800;
-    color: #1f2937
+    color: var(--text)
 }
 
 .sec-view-all {
@@ -435,7 +435,7 @@ img {
     display: flex;
     flex-direction: column;
     background: #fff;
-    border: 1.5px solid #ececec;
+    border: 1.5px solid var(--border);
     border-radius: 14px;
     box-shadow: 0 2px 10px rgba(0,0,0,.03);
     overflow: hidden;
@@ -473,7 +473,7 @@ img {
 .pc-name {
     font-size: 12px;
     line-height: 1.4;
-    color: #1f2937;
+    color: var(--text);
     font-weight: 500;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -534,7 +534,7 @@ img {
 }
 
     .pc-btn:hover {
-        background: #fff5f5
+        background: var(--brand-50)
     }
 
 .pc-cart-qty {
@@ -572,7 +572,7 @@ img {
     display: inline-block;
     font-size: 18px;
     font-weight: 700;
-    color: #222;
+    color: var(--text);
     border-bottom: 2px solid var(--r);
     padding-bottom: 8px;
     margin-bottom: 12px
@@ -588,7 +588,7 @@ img {
 .bf-hd h4 {
     font-size: 13px;
     font-weight: 700;
-    color: #222;
+    color: var(--text);
     margin-bottom: 8px
 }
 
@@ -601,7 +601,7 @@ img {
 .bfc {
     padding: 7px 14px;
     border-radius: 999px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-strong);
     background: #fff;
     font-size: 12px;
     cursor: pointer
@@ -610,12 +610,12 @@ img {
     .bfc:hover, .bfc.on {
         border-color: var(--r);
         color: var(--r);
-        background: #fff5f5
+        background: var(--brand-50)
     }
 
 .breadcrumb, .breadcrumb-simple {
     font-size: 12px;
-    color: #6b7280;
+    color: var(--text-muted);
     margin-bottom: 12px
 }
 
@@ -642,7 +642,7 @@ img {
     width: 100%;
     max-width: 430px;
     background: #fff;
-    border: 1px solid #eee;
+    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 24px
 }
@@ -675,7 +675,7 @@ img {
 
     .form-group input, .form-group textarea {
         width: 100%;
-        border: 1px solid #ddd;
+        border: 1px solid var(--border-strong);
         border-radius: 10px;
         padding: 0 14px;
         outline: none
@@ -725,7 +725,7 @@ img {
 .auth-note {
     text-align: center;
     font-size: 13px;
-    color: #6b7280;
+    color: var(--text-muted);
     margin-top: 14px
 }
 
@@ -749,19 +749,19 @@ img {
 .form-error {
     min-height: 16px;
     font-size: 12px;
-    color: #e30613;
+    color: var(--brand);
     margin-top: 6px
 }
 
 .input-error {
-    border-color: #e30613 !important
+    border-color: var(--brand) !important
 }
 
 .toast {
     position: fixed;
     right: 20px;
     bottom: 14px;
-    background: #222;
+    background: var(--text);
     color: #fff;
     padding: 11px 18px;
     border-radius: 10px;
@@ -831,7 +831,7 @@ img {
     right: 0;
     min-width: 220px;
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: 0 16px 36px rgba(0,0,0,.16);
     padding: 8px;
@@ -851,7 +851,7 @@ img {
         padding: 11px 12px;
         border: 0;
         background: #fff;
-        color: #374151;
+        color: var(--text-2);
         border-radius: 10px;
         font-size: 14px;
         font-weight: 600;
@@ -859,7 +859,7 @@ img {
     }
 
         .user-dropdown a:hover, .user-dropdown button:hover {
-            background: #fff5f5;
+            background: var(--brand-50);
             color: var(--r)
         }
 
@@ -891,14 +891,14 @@ img {
 .confirm-title {
     font-size: 22px;
     font-weight: 800;
-    color: #222;
+    color: var(--text);
     margin-bottom: 8px
 }
 
 .confirm-text {
     font-size: 14px;
     line-height: 1.55;
-    color: #666;
+    color: var(--text-muted);
     margin-bottom: 18px
 }
 
@@ -919,13 +919,13 @@ img {
 .confirm-btn-light {
     background: #fff;
     color: #444;
-    border: 1px solid #ddd
+    border: 1px solid var(--border-strong)
 }
 
 .confirm-btn-danger {
-    background: #e30613;
+    background: var(--brand);
     color: #fff;
-    border: 1px solid #e30613
+    border: 1px solid var(--brand)
 }
 
 @media (max-width:1100px) {
@@ -1028,7 +1028,7 @@ img {
         height: 64px;
         border: none;
         background: #fff;
-        color: #111827;
+        color: var(--text);
         border-radius: 999px;
         box-shadow: 0 10px 20px rgba(0,0,0,.16);
         cursor: pointer;
@@ -1065,7 +1065,7 @@ img {
         align-items: center;
         justify-content: center;
         background: #f9fafb;
-        color: #111827;
+        color: var(--text);
         border: 1px solid #eef2f7
     }
 
@@ -1092,7 +1092,7 @@ img {
         }
 
         #contact-widget .contact-icon.whatsapp {
-            color: #16a34a;
+            color: var(--success);
             background: #ecfdf5
         }
 
@@ -1115,3 +1115,10 @@ img {
             bottom: 70px
         }
 }
+
+/* Added in v2: helper text, inline secondary button, optional-field marker. */
+.form-hint { color: var(--text-muted); font-size: 13px; margin-top: 6px; line-height: 1.5; }
+.optional { color: var(--text-muted); font-weight: 400; font-size: 12px; }
+.btn-secondary-inline { margin-top: 8px; background: var(--surface); color: var(--brand); border: 1px solid var(--brand); border-radius: var(--radius-sm); padding: 8px 14px; font-weight: 600; cursor: pointer; }
+.btn-secondary-inline:disabled { color: var(--text-muted); border-color: var(--border-strong); cursor: not-allowed; }
+input[readonly] { background: var(--surface-2); color: var(--text-2); }

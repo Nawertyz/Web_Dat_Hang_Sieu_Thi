@@ -1,4 +1,4 @@
-﻿function renderLoginDefaults() {
+function renderLoginDefaults() {
     const phoneInput = document.getElementById('login-phone');
     const passInput = document.getElementById('login-password');
     if (phoneInput) phoneInput.value = '';
@@ -35,7 +35,7 @@ async function submitLogin() {
             setAuthToken(profile.token || '');
             setCurrentPhone('admin');
             setLoggedIn(true);
-            showToast('Đăng nhập admin thành công', '#00853e');
+            showToast('Đăng nhập admin thành công', '#2E7D4F');
             setTimeout(() => { location.href = '/admin/index.html'; }, 150);
             return;
         } catch (e) {
@@ -72,7 +72,7 @@ async function submitLogin() {
         setCurrentPhone(profile.phone || phone);
         setLoggedIn(true);
         if (!profile.isAdmin && resolvedRole !== 'NhanVien') await syncCartAfterAuth();
-        showToast(resolvedRole === 'NhanVien' ? 'Đăng nhập nhân viên thành công' : 'Đăng nhập thành công', '#00853e');
+        showToast(resolvedRole === 'NhanVien' ? 'Đăng nhập nhân viên thành công' : 'Đăng nhập thành công', '#2E7D4F');
         const nextParam = new URLSearchParams(location.search).get('next');
         const next = resolvedRole === 'NhanVien'
             ? '/admin/index.html'

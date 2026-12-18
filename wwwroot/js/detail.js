@@ -9,7 +9,7 @@ async function renderDetailPage() {
   document.getElementById('detail-title').textContent = p.name;
   document.getElementById('detail-brand').textContent = p.brand || 'Sản phẩm';
   document.getElementById('detail-price').textContent = money(p.price);
-  document.getElementById('detail-old-price').textContent = money(p.oldPrice || getOldPrice(p.price));
+  document.getElementById('detail-old-price')?.remove();
   document.getElementById('detail-stock').textContent = Number(p.stock || 0) > 0 ? `Còn ${p.stock} sản phẩm` : 'Hết hàng';
 
   const detailRows = [
@@ -34,7 +34,7 @@ async function renderDetailPage() {
     let n = Math.max(1, parseInt(qty, 10) || 1);
     if (n > Number(p.stock || 0)) {
       n = Number(p.stock || 0) || 1;
-      showToast(`Tồn kho còn ${Number(p.stock || 0)}`, '#b91c1c');
+      showToast(`Tồn kho còn ${Number(p.stock || 0)}`, '#B42318');
     }
     qtyInput.value = String(n);
     return n;
@@ -78,7 +78,7 @@ async function renderDetailPage() {
   related.forEach(item => {
     const card = document.createElement('div');
     card.className = 'related-item';
-    card.innerHTML = `<a href="/detail.html?id=${item.id}" style="color:inherit;text-decoration:none"><img src="${item.img}" alt="${item.name}"><div class="related-item-name">${item.name}</div><div class="related-item-price">${money(item.price)}<span class="related-item-old">${money(item.oldPrice || getOldPrice(item.price))}</span></div></a><div class="related-item-actions"><button type="button" class="related-btn related-btn-cart">Thêm vào giỏ</button></div>`;
+    card.innerHTML = `<a href="/detail.html?id=${item.id}" style="color:inherit;text-decoration:none"><img src="${item.img}" alt="${item.name}"><div class="related-item-name">${item.name}</div><div class="related-item-price">${money(item.price)}</div></a><div class="related-item-actions"><button type="button" class="related-btn related-btn-cart">Thêm vào giỏ</button></div>`;
     const cartBtn = card.querySelector('.related-btn-cart');
     if (Number(item.stock || 0) <= 0) {
       cartBtn.disabled = true;

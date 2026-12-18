@@ -1,0 +1,33 @@
+name: CI
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      # Integration tests run the Worker in workerd with a local D1 built from migrations/ + seeds/.
+      - run: npx vitest run --coverage --coverage.provider=istanbul --coverage.include='src/**'
+      - run: npx wrangler deploy --dry-run --outdir dist
+      - name: Migration pipeline (legacy SQL -> JSON -> D1 SQL, validation only)
+        run: |
+          node scripts/migration/legacy-sql-to-json.mjs legacy-dotnet/QuanLySieuThiOnline_FULL_DATA.sql /tmp/export.json 2026-01-01T10:00:00
+          node scripts/migration/json-to-d1.mjs /tmp/export.json /tmp/out.sql --dry-run > /dev/null
+      - name: Run checkout and access-control flows on isolated D1
+        run: bash tests/e2e/local-ci.sh
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          WRANGLER_SEND_METRICS: 'false'

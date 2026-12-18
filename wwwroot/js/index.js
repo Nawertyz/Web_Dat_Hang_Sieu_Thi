@@ -1,4 +1,4 @@
-﻿function createProductCard(product) {
+function createProductCard(product) {
     const template = document.getElementById('product-card-template');
     const node = template.content.firstElementChild.cloneNode(true);
     node.dataset.id = product.id;
@@ -8,7 +8,7 @@
     node.querySelector('.pc-name').textContent = product.name;
     node.querySelector('.pc-unit').textContent = product.unit || 'Sản phẩm';
     node.querySelector('.pc-now').textContent = money(product.price);
-    node.querySelector('.pc-old').textContent = money(product.oldPrice || getOldPrice(product.price));
+    node.querySelector('.pc-old')?.remove();
 
     const badge = document.createElement('div');
     badge.className = 'pc-out-badge';
@@ -49,8 +49,6 @@ function renderHome() {
     const content = document.getElementById('content');
     content.replaceChildren();
 
-    console.log('Render Home - CATS:', CATS);
-    console.log('Render Home - PRODUCTS:', PRODUCTS);
 
     if (!CATS.length) {
         const empty = document.createElement('div');
@@ -134,12 +132,13 @@ function buildBanner() {
         const slide = document.getElementById('banner-slide-template').content.firstElementChild.cloneNode(true);
         const img = slide.querySelector('img');
         img.src = b.img;
-        img.alt = `Banner ${i + 1}`;
+        img.alt = b.alt || `Banner ${i + 1}`;
         slides.appendChild(slide);
 
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'bn-dot' + (i === 0 ? ' on' : '');
+        dot.setAttribute('aria-label', `Xem banner ${i + 1}`);
         dot.addEventListener('click', () => goBanner(i));
         dots.appendChild(dot);
     });
@@ -152,40 +151,15 @@ function buildBanner() {
 function updateBanner() { const slides = document.getElementById('bn-slides'); if (!slides) return; slides.style.transform = `translateX(-${bannerIndex * 100}%)`; document.querySelectorAll('.bn-dot').forEach((dot, i) => dot.classList.toggle('on', i === bannerIndex)); }
 function goBanner(i) { bannerIndex = (i + BANNERS.length) % BANNERS.length; updateBanner(); startBanner(); }
 function stepBanner(delta) { bannerIndex = (bannerIndex + delta + BANNERS.length) % BANNERS.length; updateBanner(); startBanner(); }
-function startBanner() { clearInterval(bannerTimer); if (!BANNERS.length) return; bannerTimer = setInterval(() => { bannerIndex = (bannerIndex + 1) % BANNERS.length; updateBanner(); }, 3500); }
+function startBanner() { clearInterval(bannerTimer); if (!BANNERS.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; bannerTimer = setInterval(() => { bannerIndex = (bannerIndex + 1) % BANNERS.length; updateBanner(); }, 3500); }
 
-function startFlashCountdown() {
-    const h = document.getElementById('th');
-    const m = document.getElementById('tm');
-    const s = document.getElementById('ts');
-    if (!h || !m || !s) return;
-
-    const tick = () => {
-        const now = new Date();
-        const end = new Date();
-        end.setHours(23, 59, 59, 999);
-        let diff = Math.max(0, end.getTime() - now.getTime());
-        const hours = Math.floor(diff / 3600000);
-        diff %= 3600000;
-        const minutes = Math.floor(diff / 60000);
-        diff %= 60000;
-        const seconds = Math.floor(diff / 1000);
-        h.textContent = String(hours).padStart(2, '0');
-        m.textContent = String(minutes).padStart(2, '0');
-        s.textContent = String(seconds).padStart(2, '0');
-    };
-
-    tick();
-    clearInterval(window.__lynFlashTimer);
-    window.__lynFlashTimer = setInterval(tick, 1000);
-}
 
 function initHomePage() {
     const params = new URLSearchParams(location.search);
     curCat = params.get('cat') || '';
     const brand = params.get('brand');
     selBrands = brand ? [brand] : [];
-    buildBanner(); startFlashCountdown(); bindSearch(); renderCurrentHomeView();
+    buildBanner(); bindSearch(); renderCurrentHomeView();
 }
 
 document.addEventListener('DOMContentLoaded', () => { if (page !== 'home') return; if (catalogLoaded) initHomePage(); else document.addEventListener('catalog:loaded', initHomePage, { once: true }); document.addEventListener('cart:changed', renderCurrentHomeView); });

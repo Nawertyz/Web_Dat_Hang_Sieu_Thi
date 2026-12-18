@@ -1,0 +1,71 @@
+/*
+ * LYN Mart design tokens. Brand red is kept from the existing identity but deepened from the
+ * neon #E30613 to #C8102E so white text passes WCAG AA on it; everything else is a warm neutral
+ * palette so product photos carry the colour. See docs/UI_UX_DESIGN.md for contrast pairs.
+ */
+:root {
+  --brand: #c8102e;
+  --brand-hover: #a50d26;
+  --brand-active: #8a0b20;
+  --brand-50: #fdf2f3;
+  --brand-100: #f9dce0;
+  --on-brand: #ffffff;
+
+  --bg: #f6f5f3;
+  --surface: #ffffff;
+  --surface-2: #f9f8f6;
+  --border: #e7e4e0;
+  --border-strong: #d4d0ca;
+  /* Form controls need 3:1 against the surface (WCAG 1.4.11); dividers can stay lighter. */
+  --border-input: #858d98;
+
+  --text: #1d2430;
+  --text-2: #3c4655;
+  --text-muted: #5f6b7a;
+  --text-subtle: #7c8794;
+
+  --success: #2e7d4f;
+  --success-50: #eef6f1;
+  --warning: #9a5b00;
+  --warning-50: #fdf5e6;
+  --danger: #b42318;
+  --danger-50: #fef3f2;
+  --info: #1f5f8b;
+  --info-50: #eef4f9;
+
+  --focus: #1f5f8b;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(29, 36, 48, 0.06);
+  --shadow: 0 2px 8px rgba(29, 36, 48, 0.08);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font); color: var(--text); background: var(--bg); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.num, .price, [class*='price'], td.money { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.af-field input,
+.af-field select,
+.af-field textarea,
+.main-content input:not([type='checkbox']):not([type='radio']),
+.main-content select {
+  border-color: var(--border-input) !important;
+}

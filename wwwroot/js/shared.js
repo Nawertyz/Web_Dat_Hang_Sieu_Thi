@@ -1,4 +1,4 @@
-﻿const page = document.body.dataset.page || 'home';
+const page = document.body.dataset.page || 'home';
 let allProducts = [];
 let curCat = null;
 let selBrands = [];
@@ -13,7 +13,6 @@ let catalogLoaded = false;
 let cartSyncPromise = null;
 
 function money(v) { return `${Number(v || 0).toLocaleString('vi-VN')} đ`; }
-function getOldPrice(v) { const price = Number(v || 0); return Math.ceil((price * 1.28) / 100) * 100; }
 function findProduct(id) { return allProducts.find(p => String(p.id) === String(id)); }
 function validatePhone(phone) { return /^0\d{9}$/.test((phone || '').replace(/\s+/g, '')); }
 function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((email || '').trim()); }
@@ -76,7 +75,7 @@ async function refreshCartFromApi(silent = true) {
         document.dispatchEvent(new CustomEvent('cart:changed'));
         return localCart;
     } catch (e) {
-        if (!silent) showToast(e.message || 'Không tải được giỏ hàng', '#b91c1c');
+        if (!silent) showToast(e.message || 'Không tải được giỏ hàng', '#B42318');
         return getCart();
     }
 }
@@ -94,7 +93,7 @@ async function syncCartToApi(cart = getCart(), silent = true) {
         setCartLocal(synced);
         return synced;
     } catch (e) {
-        if (!silent) showToast(e.message || 'Không đồng bộ được giỏ hàng', '#b91c1c');
+        if (!silent) showToast(e.message || 'Không đồng bộ được giỏ hàng', '#B42318');
         return cart;
     } finally {
         cartSyncPromise = null;
@@ -129,15 +128,15 @@ async function addToCart(productId, qty = 1, silent = false) {
     const cart = getCart();
     const e = cart.find(x => String(x.id) === String(productId));
     const stock = Number(p.stock || 0);
-    if (stock <= 0) { if (!silent) showToast('Sản phẩm đã hết hàng', '#b91c1c'); return false; }
+    if (stock <= 0) { if (!silent) showToast('Sản phẩm đã hết hàng', '#B42318'); return false; }
     const currentQty = Number(e?.qty || 0);
     let nextQty = currentQty + Number(qty || 0);
     if (nextQty > stock) {
-        if (currentQty >= stock) { if (!silent) showToast(`Tồn kho còn ${stock}`, '#b91c1c'); return false; }
+        if (currentQty >= stock) { if (!silent) showToast(`Tồn kho còn ${stock}`, '#B42318'); return false; }
         nextQty = stock;
-        if (!silent) showToast(`Đã cập nhật tối đa ${stock} sản phẩm trong giỏ`, '#b91c1c');
+        if (!silent) showToast(`Đã cập nhật tối đa ${stock} sản phẩm trong giỏ`, '#B42318');
     } else if (!silent) {
-        showToast('Đã thêm vào giỏ hàng', '#00853e');
+        showToast('Đã thêm vào giỏ hàng', '#2E7D4F');
     }
     if (e) e.qty = nextQty; else cart.push({ id: p.id, qty: nextQty });
     setCartLocal(cart);
@@ -162,8 +161,8 @@ async function updateQty(id, step, absoluteQty = null) {
     if (!item) return false;
     const product = findProduct(id);
     const nextQty = absoluteQty === null ? Number(item.qty || 0) + Number(step || 0) : Number(absoluteQty || 0);
-    if (!Number.isInteger(nextQty) || nextQty <= 0) { showToast('Số lượng phải là số nguyên dương', '#b91c1c'); return false; }
-    if (product && nextQty > Number(product.stock || 0)) { showToast(`Tồn kho còn ${Number(product.stock || 0)}`, '#b91c1c'); return false; }
+    if (!Number.isInteger(nextQty) || nextQty <= 0) { showToast('Số lượng phải là số nguyên dương', '#B42318'); return false; }
+    if (product && nextQty > Number(product.stock || 0)) { showToast(`Tồn kho còn ${Number(product.stock || 0)}`, '#B42318'); return false; }
     item.qty = nextQty;
     setCartLocal(cart);
     document.dispatchEvent(new CustomEvent('cart:changed'));
@@ -174,7 +173,7 @@ async function removeCartItem(id, silent = false) {
     selectedCartIds.delete(String(id));
     const nextCart = getCart().filter(x => String(x.id) !== String(id));
     setCartLocal(nextCart);
-    if (!silent) showToast('Đã xóa sản phẩm khỏi giỏ hàng', '#b91c1c');
+    if (!silent) showToast('Đã xóa sản phẩm khỏi giỏ hàng', '#B42318');
     document.dispatchEvent(new CustomEvent('cart:changed'));
     await syncCartToApi(nextCart, true);
 }
@@ -372,8 +371,6 @@ async function loadCatalog(force = false) {
     const cats = (catsRaw || []).map(normalizeCategory);
     const products = (productsRaw || []).map(normalizeProduct);
 
-    console.log('CATS API:', cats);
-    console.log('PRODUCTS API:', products);
 
     CATS = cats;
     PRODUCTS = products.reduce((acc, item) => {
@@ -390,7 +387,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const forcedLogoutMessage = sessionStorage.getItem('lyn_forced_logout_message');
     if (forcedLogoutMessage) {
         sessionStorage.removeItem('lyn_forced_logout_message');
-        showToast(forcedLogoutMessage, '#b91c1c');
+        showToast(forcedLogoutMessage, '#B42318');
     }
     updateCartBadge();
     if (isLoggedIn()) {
@@ -398,5 +395,5 @@ document.addEventListener('DOMContentLoaded', async () => {
         startSessionLockWatcher();
     }
     if (isServerCartEnabled()) await refreshCartFromApi(true);
-    try { await loadCatalog(); document.dispatchEvent(new CustomEvent('catalog:loaded')); } catch (e) { console.error(e); showToast('Không tải được dữ liệu từ API', '#b91c1c'); }
+    try { await loadCatalog(); document.dispatchEvent(new CustomEvent('catalog:loaded')); } catch (e) { console.error(e); showToast('Không tải được dữ liệu từ API', '#B42318'); }
 });

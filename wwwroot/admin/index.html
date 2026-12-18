@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -256,6 +256,8 @@
             }
     .admin-shell-responsive{width:100%;overflow-x:auto}@media (max-width: 992px){.top-header{padding:10px 12px!important;flex-wrap:wrap;gap:10px}.top-header .header-icons{margin-left:0!important}.d-flex.flex-nowrap{flex-wrap:wrap!important}.sidebar{min-width:100%!important;min-height:auto!important}.nav.flex-column{display:grid!important;grid-template-columns:1fr 1fr;gap:0}.content-wrapper{padding:10px!important}.main-content{padding:14px!important;min-height:auto!important}.table th,.table td{white-space:nowrap}.page-header{flex-direction:column;align-items:flex-start;gap:10px}.filter-bar,.search-bar,.stats-row,.charts-section,.tab-content{overflow-x:auto}}@media (max-width: 640px){.nav.flex-column{grid-template-columns:1fr}.top-header .logo{font-size:20px!important}}
 @media (max-width: 992px){.content-wrapper{width:100% !important;overflow-x:auto}.main-content{min-width:760px}.table{min-width:760px}}@media (max-width: 640px){.main-content{min-width:680px}.top-header .d-flex.gap-2{display:none!important}}</style>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
 
@@ -307,53 +309,7 @@
                             <th>Thao tác</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td class="text-id">#SP01</td>
-                            <td>Sữa chua Nếp</td>
-                            <td>Sữa chua</td>
-                            <td>đ22,000</td>
-                            <td>120</td>
-                            <td><span class="badge-status bg-con-hang">Còn hàng</span></td>
-                            <td class="action-links"><a href="#" class="link-edit">Sửa</a> <a href="#" class="link-delete">Xóa</a></td>
-                        </tr>
-                        <tr>
-                            <td class="text-id">#SP02</td>
-                            <td>Sữa chua Đào</td>
-                            <td>Bánh kẹo</td>
-                            <td>đ70,000</td>
-                            <td>50</td>
-                            <td><span class="badge-status bg-con-hang">Còn hàng</span></td>
-                            <td class="action-links"><a href="#" class="link-edit">Sửa</a> <a href="#" class="link-delete">Xóa</a></td>
-                        </tr>
-                        <tr>
-                            <td class="text-id">#SP03</td>
-                            <td>Sữa Hồng giòn</td>
-                            <td>Bánh kẹo</td>
-                            <td>đ55,000</td>
-                            <td>0</td>
-                            <td><span class="badge-status bg-het-hang">Hết hàng</span></td>
-                            <td class="action-links"><a href="#" class="link-edit">Sửa</a> <a href="#" class="link-delete">Xóa</a></td>
-                        </tr>
-                        <tr>
-                            <td class="text-id">#SP04</td>
-                            <td>Sữa vỉ Tlag</td>
-                            <td>Bánh kẹo</td>
-                            <td>đ56,000</td>
-                            <td>30</td>
-                            <td><span class="badge-status bg-con-hang">Còn hàng</span></td>
-                            <td class="action-links"><a href="#" class="link-edit">Sửa</a> <a href="#" class="link-delete">Xóa</a></td>
-                        </tr>
-                        <tr>
-                            <td class="text-id">#SP05</td>
-                            <td>Sữa chua Detail</td>
-                            <td>Bánh kẹo</td>
-                            <td>đ59,000</td>
-                            <td>80</td>
-                            <td><span class="badge-status bg-con-hang">Còn hàng</span></td>
-                            <td class="action-links"><a href="#" class="link-edit">Sửa</a> <a href="#" class="link-delete">Xóa</a></td>
-                        </tr>
-                    </tbody>
+                    <tbody><tr class="row-loading"><td colspan="12">Đang tải dữ liệu…</td></tr></tbody>
                 </table>
 
                 <div class="d-flex justify-content-between align-items-center pagination-area">
@@ -370,6 +326,7 @@
     </div>
     <script src="/js/api.js"></script>
     <script src="/js/admin-auth.js"></script>
+    <script src="/js/admin-form.js"></script>
     <script src="/js/admin.js"></script>
 </body>
 </html>

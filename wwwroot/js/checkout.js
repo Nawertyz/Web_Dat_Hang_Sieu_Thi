@@ -78,9 +78,9 @@ async function applyCheckoutPromo(selectedCode = null) {
         }
         setCheckoutPromoState({ code: data.code || code, discount: Number(data.discountAmount || 0), message: data.message || '' });
         await renderCheckoutPage();
-        showToast('Áp dụng mã thành công', '#00853e');
+        showToast('Áp dụng mã thành công', '#2E7D4F');
     } catch (e) {
-        showToast(e.message || 'Không kiểm tra được mã khuyến mãi', '#b91c1c');
+        showToast(e.message || 'Không kiểm tra được mã khuyến mãi', '#B42318');
     }
 }
 
@@ -107,7 +107,7 @@ function startQrCountdown(expiresAt, orderId) {
             if (st?.paid) {
                 clearInterval(window.__lynQrTimer);
                 clearInterval(window.__lynQrPoll);
-                showToast('Thanh toán thành công', '#00853e');
+                showToast('Thanh toán thành công', '#2E7D4F');
                 await renderCheckoutSuccessPage();
                 return;
             }
@@ -115,7 +115,7 @@ function startQrCountdown(expiresAt, orderId) {
                 clearInterval(window.__lynQrTimer);
                 clearInterval(window.__lynQrPoll);
                 el.textContent = '00:00';
-                showToast('Đơn hàng đã hủy vì quá thời hạn thanh toán', '#b91c1c');
+                showToast('Đơn hàng đã hủy vì quá thời hạn thanh toán', '#B42318');
                 setTimeout(() => location.href = '/tracking.html?order=' + encodeURIComponent(orderId), 300);
                 return;
             }
@@ -195,13 +195,16 @@ async function renderCheckoutPage() {
 
     const profile = await getResolvedUserProfile();
     document.getElementById('co-name').value = profile.fullName || '';
-    document.getElementById('co-phone').value = profile.phone || '';
+    const phoneInput = document.getElementById('co-phone');
+    phoneInput.value = profile.phone || '';
+    // Orders belong to the signed-in account; the phone is changed from the profile page.
+    phoneInput.readOnly = true;
+    phoneInput.title = 'Số điện thoại của tài khoản. Đổi trong trang Thông tin tài khoản.';
     document.getElementById('co-address').value = profile.address || '';
     renderCheckoutItems(items);
 
     const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
-    const originalSubtotal = items.reduce((s, i) => s + (i.oldPrice || getOldPrice(i.price)) * i.qty, 0);
-    const saved = Math.max(0, originalSubtotal - subtotal);
+    const originalSubtotal = subtotal;
     const shipping = subtotal >= 300000 ? 0 : 15000;
 
     let promoState = syncPromoFromCartToCheckout();
@@ -232,7 +235,6 @@ async function renderCheckoutPage() {
         promoNote.classList.toggle('success', !!promoDiscount);
     }
     document.getElementById('checkout-summary-original').textContent = money(originalSubtotal);
-    document.getElementById('checkout-summary-saved').textContent = '-' + money(saved);
     document.getElementById('checkout-summary-shipping').textContent = shipping === 0 ? 'Miễn phí' : money(shipping);
     document.getElementById('checkout-summary-promo').textContent = promoDiscount ? '-' + money(promoDiscount) : '0 đ';
     document.getElementById('checkout-summary-total').textContent = money(total);
@@ -261,6 +263,8 @@ async function submitCheckoutOrder() {
     try {
         submitBtn.disabled = true;
         submitBtn.textContent = 'ĐANG XỬ LÝ...';
+        // One key per checkout attempt: a double click or network retry cannot create two orders.
+        window.__lynCheckoutKey = window.__lynCheckoutKey || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
         const order = await createOrderApi({
             phone: values['co-phone'],
             receiver: values['co-name'],
@@ -274,7 +278,8 @@ async function submitCheckoutOrder() {
             note: document.getElementById('co-note')?.value.trim() || '',
             promoCode: promoState.code || '',
             items: items.map(i => ({ productId: i.id, qty: i.qty }))
-        });
+        }, window.__lynCheckoutKey);
+        window.__lynCheckoutKey = null;
         saveOrder(order);
         setUserProfile({ ...profile, fullName: values['co-name'], phone: values['co-phone'], address: values['co-address'] });
         setCurrentPhone(values['co-phone']);
@@ -285,10 +290,10 @@ async function submitCheckoutOrder() {
         setCheckoutPromoState({ code: '', discount: 0, message: '' });
         if (typeof cartPromoCode !== 'undefined') cartPromoCode = '';
         if (typeof cartPromoDiscount !== 'undefined') cartPromoDiscount = 0;
-        showToast(order.payment === 'QR' ? 'Đơn hàng đang chờ thanh toán QR' : 'Đặt hàng thành công', order.payment === 'QR' ? '#e30613' : '#00853e');
+        showToast(order.payment === 'QR' ? 'Đơn hàng đang chờ thanh toán QR' : 'Đặt hàng thành công', order.payment === 'QR' ? '#C8102E' : '#2E7D4F');
         location.href = '/checkout.html?success=1&order=' + encodeURIComponent(order.id);
     } catch (e) {
-        showToast(e.message || 'Đặt hàng thất bại', '#b91c1c');
+        showToast(e.message || 'Đặt hàng thất bại', '#B42318');
         submitBtn.disabled = false;
         submitBtn.textContent = 'ĐẶT HÀNG';
     }

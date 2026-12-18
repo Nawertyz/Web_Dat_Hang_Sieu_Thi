@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Đi chợ online, giao trong ngày. Hơn 70 mặt hàng thiết yếu: sữa, rau củ, đồ uống, gia dụng">
+<rect width="1200" height="400" fill="#C8102E"/>
+<rect x="80" y="96" width="64" height="6" fill="#FFFFFF"/>
+<text x="80" y="170" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="56" font-weight="700" fill="#FFFFFF">Đi chợ online, giao trong ngày</text>
+<text x="80" y="226" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="28" fill="#F9DCE0">Hơn 70 mặt hàng thiết yếu: sữa, rau củ, đồ uống, gia dụng</text>
+<text x="80" y="300" font-family="system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">Chọn khung giờ giao khi đặt hàng →</text>
+<g transform="translate(900 90)" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+<path d="M10 40h40l30 130h130l26-96H70"/><circle cx="100" cy="210" r="18"/><circle cx="200" cy="210" r="18"/></g>
+</svg>

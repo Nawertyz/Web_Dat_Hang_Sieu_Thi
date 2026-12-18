@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -296,6 +296,8 @@
         }
     .admin-shell-responsive{width:100%;overflow-x:auto}@media (max-width: 992px){.top-header{padding:10px 12px!important;flex-wrap:wrap;gap:10px}.top-header .header-icons{margin-left:0!important}.d-flex.flex-nowrap{flex-wrap:wrap!important}.sidebar{min-width:100%!important;min-height:auto!important}.nav.flex-column{display:grid!important;grid-template-columns:1fr 1fr;gap:0}.content-wrapper{padding:10px!important}.main-content{padding:14px!important;min-height:auto!important}.table th,.table td{white-space:nowrap}.page-header{flex-direction:column;align-items:flex-start;gap:10px}.filter-bar,.search-bar,.stats-row,.charts-section,.tab-content{overflow-x:auto}}@media (max-width: 640px){.nav.flex-column{grid-template-columns:1fr}.top-header .logo{font-size:20px!important}}
 @media (max-width: 992px){.content-wrapper{width:100% !important;overflow-x:auto}.main-content{min-width:760px}.table{min-width:760px}}@media (max-width: 640px){.main-content{min-width:680px}.top-header .d-flex.gap-2{display:none!important}}</style>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
 
@@ -354,32 +356,7 @@
                             <th>Thao tác</th>
                         </tr>
                     </thead>
-                    <tbody id="admin-order-list">
-                        <tr>
-                            <td class="text-id">#ORDER1384</td>
-                            <td>Khánh Nga</td>
-                            <td>29/05/2023</td>
-                            <td>đ390,000</td>
-                            <td><span class="badge-status bg-cho-xu-ly">Chờ xác nhận</span></td>
-                            <td class="action-links"><a href="#">Xem</a></td>
-                        </tr>
-                        <tr>
-                            <td class="text-id">#ORDER1385</td>
-                            <td>Khánh An</td>
-                            <td>22/05/2023</td>
-                            <td>đ260,000</td>
-                            <td><span class="badge-status bg-da-xac-nhan">Đã xác nhận</span></td>
-                            <td class="action-links"><a href="#">Xem</a></td>
-                        </tr>
-                        <tr>
-                            <td class="text-id">#ORDER1386</td>
-                            <td>Dương Thắng</td>
-                            <td>30/05/2023</td>
-                            <td>đ260,000</td>
-                            <td><span class="badge-status bg-dang-giao">Đang giao</span></td>
-                            <td class="action-links"><a href="#">Xem</a></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="admin-order-list"><tr class="row-loading"><td colspan="12">Đang tải dữ liệu…</td></tr></tbody>
                 </table>
 
                 <div class="d-flex justify-content-between align-items-center pagination-area">
@@ -410,24 +387,7 @@
                                         <th>Thành tiền</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Sữa chua Đào</td>
-                                        <td>đ70,000</td>
-                                        <td>2</td>
-                                        <td>đ140,000</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Sữa chua Nếp</td>
-                                        <td>đ22,000</td>
-                                        <td>2</td>
-                                        <td>đ44,000</td>
-                                    </tr>
-                                    <tr>
-                                        <td colspan="3" class="text-end fw-bold">Tổng tiền:</td>
-                                        <td class="fw-bold">đ184,000</td>
-                                    </tr>
-                                </tbody>
+                                <tbody><tr class="row-loading"><td colspan="12">Đang tải dữ liệu…</td></tr></tbody>
                             </table>
                             <div class="text-end mt-3">
                                 <button class="btn-action btn-update">Cập nhật</button>
@@ -444,6 +404,7 @@
 
     <script src="/js/api.js"></script>
     <script src="/js/admin-auth.js"></script>
+    <script src="/js/admin-form.js"></script>
     <script src="/js/admin.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-﻿const API_BASE = '/api/store';
+const API_BASE = '/api/store';
 
 function getAuthToken() { return localStorage.getItem('lyn_auth_token') || ''; }
 function buildAuthHeaders(extra = {}) { const token = getAuthToken(); return token ? { Authorization: `Bearer ${token}`, ...extra } : extra; }
@@ -19,11 +19,12 @@ async function apiFetch(url, options = {}) {
             'Expires': '0',
             ...buildAuthHeaders(options.headers || {})
         },
-        ...options
+        method: options.method,
+        body: options.body
     });
 
     const text = await response.text();
-    let data = null;
+    let data;
 
     try { data = text ? JSON.parse(text) : null; } catch { data = text; }
 
@@ -55,6 +56,9 @@ function registerApi(payload) {
 function loginApi(payload) {
     return apiFetch(`${API_BASE}/auth/login`, { method: 'POST', body: JSON.stringify(payload) });
 }
+function forgotPasswordApi(payload) {
+    return apiFetch(`${API_BASE}/auth/forgot-password`, { method: 'POST', body: JSON.stringify(payload) });
+}
 function resetPasswordApi(payload) {
     return apiFetch(`${API_BASE}/auth/reset-password`, { method: 'POST', body: JSON.stringify(payload) });
 }
@@ -64,8 +68,8 @@ function getUserApi(phone) {
 function updateUserApi(phone, payload) {
     return apiFetch(`${API_BASE}/users/${encodeURIComponent(phone)}`, { method: 'PUT', body: JSON.stringify(payload) });
 }
-function createOrderApi(payload) {
-    return apiFetch(`${API_BASE}/orders`, { method: 'POST', body: JSON.stringify(payload) });
+function createOrderApi(payload, idempotencyKey = '') {
+    return apiFetch(`${API_BASE}/orders`, { method: 'POST', headers: idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}, body: JSON.stringify(payload) });
 }
 function validatePromotionApi(payload) {
     return apiFetch(`${API_BASE}/promotions/validate`, { method: 'POST', body: JSON.stringify(payload) });

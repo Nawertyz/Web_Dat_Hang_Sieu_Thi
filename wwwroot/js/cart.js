@@ -89,9 +89,9 @@ async function applyPromoCode(selectedCode = null) {
 
         saveCartPromoState({ code: data.code || code, discount: Number(data.discountAmount || 0), message: data.message || '' });
         await renderCartPage();
-        showToast(data.autoApplied ? (data.message || 'Đã tự áp dụng mã tốt nhất') : 'Áp dụng mã thành công', '#00853e');
+        showToast(data.autoApplied ? (data.message || 'Đã tự áp dụng mã tốt nhất') : 'Áp dụng mã thành công', '#2E7D4F');
     } catch (e) {
-        showToast(e.message || 'Không kiểm tra được mã khuyến mãi', '#b91c1c');
+        showToast(e.message || 'Không kiểm tra được mã khuyến mãi', '#B42318');
     }
 }
 
@@ -145,14 +145,14 @@ function buildCartItem(item) {
         const nextQty = raw ? parseInt(raw, 10) : 0;
         if (!nextQty || nextQty <= 0) {
             qtyInput.value = String(item.qty);
-            showToast('Số lượng phải là số nguyên dương', '#b91c1c');
+            showToast('Số lượng phải là số nguyên dương', '#B42318');
             return;
         }
         const product = findProduct(item.id);
         if (product && nextQty > Number(product.stock || 0)) {
             const maxQty = Number(product.stock || 0);
             qtyInput.value = String(maxQty);
-            showToast(`Tồn kho còn ${maxQty}`, '#b91c1c');
+            showToast(`Tồn kho còn ${maxQty}`, '#B42318');
             if (maxQty > 0) await updateQty(item.id, 0, maxQty);
             return;
         }
@@ -223,13 +223,7 @@ async function renderCartPage() {
         0
     );
 
-    const originalSubtotal = selectedItems.reduce(
-        (sum, item) =>
-            sum + (item.oldPrice || getOldPrice(item.price)) * item.qty,
-        0
-    );
-
-    const saved = Math.max(0, originalSubtotal - subtotal);
+    const originalSubtotal = subtotal;
 
     const shipping = selectedItems.length
         ? (subtotal >= 300000 ? 0 : 15000)
@@ -288,8 +282,7 @@ async function renderCartPage() {
     document.getElementById('summary-original').textContent =
         money(originalSubtotal);
 
-    document.getElementById('summary-saved').textContent =
-        '-' + money(saved);
+    
 
     document.getElementById('summary-shipping').textContent =
         shipping === 0 ? 'Miễn phí' : money(shipping);

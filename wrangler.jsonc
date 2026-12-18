@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lynmart-web",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Public URL is <project>.pages.dev (Pages project forwarding to this Worker through a service binding).
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_flags": ["nodejs_compat"],
+  // Static storefront + back office. /api/* always reaches the Worker first.
+  "assets": {
+    "directory": "./wwwroot",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page",
+  },
+  // Single production database (Single Source of Truth). Local dev uses a local D1 copy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lynmart",
+      "database_id": "26584c30-d84a-49db-a251-63dfa050ff9e",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "PUBLIC_BASE_URL": "https://lynmart.pages.dev",
+    "PASSWORD_ITERATIONS": "20000",
+    "QR_PAYMENT_TTL_MINUTES": "1",
+    "MAIL_FROM_NAME": "LYN Mart",
+    "VIETQR_BANK_NAME": "MB Bank",
+    "VIETQR_BANK_ID": "970422",
+    "VIETQR_ACCOUNT_NO": "2733920101455",
+    "VIETQR_ACCOUNT_NAME": "NGUYEN YEN NGAN",
+    // Bản demo công khai: không hiển thị tài khoản thật, mã QR là ảnh DEMO. Đặt "0" khi chạy thật.
+    "DEMO_MODE": "1",
+  },
+  "observability": { "enabled": true },
+}

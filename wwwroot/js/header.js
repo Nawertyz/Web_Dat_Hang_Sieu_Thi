@@ -1,4 +1,4 @@
-﻿function buildMega() {
+function buildMega() {
     const left = document.getElementById('mega-left');
     const right = document.getElementById('mega-right');
 
@@ -157,7 +157,7 @@ function logoutUser() {
     renderHeaderState();
     updateCartBadge();
     ensureContactWidget();
-    showToast('Đã đăng xuất', '#00853e');
+    showToast('Đã đăng xuất', '#2E7D4F');
 }
 
 function renderHeaderState() {

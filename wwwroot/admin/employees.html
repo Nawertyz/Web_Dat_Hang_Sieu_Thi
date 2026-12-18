@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -254,6 +254,8 @@
         }
     .admin-shell-responsive{width:100%;overflow-x:auto}@media (max-width: 992px){.top-header{padding:10px 12px!important;flex-wrap:wrap;gap:10px}.top-header .header-icons{margin-left:0!important}.d-flex.flex-nowrap{flex-wrap:wrap!important}.sidebar{min-width:100%!important;min-height:auto!important}.nav.flex-column{display:grid!important;grid-template-columns:1fr 1fr;gap:0}.content-wrapper{padding:10px!important}.main-content{padding:14px!important;min-height:auto!important}.table th,.table td{white-space:nowrap}.page-header{flex-direction:column;align-items:flex-start;gap:10px}.filter-bar,.search-bar,.stats-row,.charts-section,.tab-content{overflow-x:auto}}@media (max-width: 640px){.nav.flex-column{grid-template-columns:1fr}.top-header .logo{font-size:20px!important}}
 @media (max-width: 992px){.content-wrapper{width:100% !important;overflow-x:auto}.main-content{min-width:760px}.table{min-width:760px}}@media (max-width: 640px){.main-content{min-width:680px}.top-header .d-flex.gap-2{display:none!important}}</style>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
     <div class="top-header d-flex justify-content-between align-items-center">
@@ -285,12 +287,7 @@
 
                 <table class="table text-center">
                     <thead><tr><th class="text-start">Mã NV</th><th class="text-start">Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
-                    <tbody>
-                        <tr><td class="text-start text-id">NV01</td><td class="text-start">Thương hàn</td><td>uner@mai.com</td><td>Admin</td><td>Hoạt động</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
-                        <tr><td class="text-start text-id">NV02</td><td class="text-start">Ngọc Lê</td><td>ngac@gmail.com</td><td>Nhân viên</td><td>Hoạt động</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
-                        <tr><td class="text-start text-id">NV03</td><td class="text-start">Phương Ta</td><td>peseng@mai.com</td><td>Nhân viên</td><td>Hoạt động</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
-                        <tr><td class="text-start text-id">NV04</td><td class="text-start">Lê Cận</td><td>kahian@gmail.com</td><td>Nhân viên</td><td>Bị khóa</td><td class="action-links"><a href="#">Sửa</a> <a href="#">Xóa</a></td></tr>
-                    </tbody>
+                    <tbody><tr class="row-loading"><td colspan="12">Đang tải dữ liệu…</td></tr></tbody>
                 </table>
                 <div class="d-flex justify-content-between align-items-center pagination-area mb-4">
                     <span>4 tài khoản | Trang <span class="text-danger fw-bold">1/1</span></span>
@@ -326,6 +323,7 @@
     </div>
     <script src="/js/api.js"></script>
     <script src="/js/admin-auth.js"></script>
+    <script src="/js/admin-form.js"></script>
     <script src="/js/admin.js"></script>
 </body>
 </html>
